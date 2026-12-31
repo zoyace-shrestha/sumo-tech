@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight } from "./icons";
-import { SectionLink } from "./section-link";
+import { SiteLink } from "./site-link";
 
 export interface ButtonLinkProps {
   href: string;
@@ -29,7 +29,7 @@ export const ButtonLink = ({
   const size = small ? "min-h-11 px-5 text-small" : "min-h-13 px-6.5 text-base";
   const lift = variant === "primary" && !small ? "shadow-action" : "";
   return (
-    <SectionLink
+    <SiteLink
       href={href}
       onClick={onClick}
       className={`group/button inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border font-medium transition-colors duration-[var(--duration-fast)] ease-entrance ${size} ${lift} ${variants[variant]} ${className}`}
@@ -38,6 +38,6 @@ export const ButtonLink = ({
       {!small && (
         <Arrow className="size-4 transition-transform duration-[var(--duration-fast)] ease-entrance group-hover/button:translate-x-0.75" />
       )}
-    </SectionLink>
+    </SiteLink>
   );
 };

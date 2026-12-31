@@ -61,6 +61,7 @@
   --raw-gradient-mist: linear-gradient(180deg, #fff, #dde2ee);
   --raw-gradient-art: linear-gradient(160deg, #f6f7fc, #dde2ee);
   --raw-gradient-panel: linear-gradient(150deg, #455ce9, #2f4bdb);
+  --raw-gradient-invite: linear-gradient(120deg, #eef1f8, #ccd5f2);
   --raw-gradient-post-1: linear-gradient(140deg, #dde2ee, #c3cdf3);
   --raw-gradient-post-2: linear-gradient(140deg, #d9dde5, #c6cbd5);
   --raw-gradient-post-3: linear-gradient(140deg, #e6e0f5, #c6cdf6);
@@ -92,6 +93,9 @@
   /* The hero keeps the shape of its film: 1920x1360, and 1320x2762 upright. */
   --raw-size-hero: max(100svh, 70.8333vw);
   --raw-size-hero-upright: max(100svh, 209.23vw);
+  /* An inner page's top: the same picture, cropped above the crystal. */
+  --raw-size-page-top: clamp(38rem, 68vw, 76rem);
+  --raw-size-page-top-upright: max(43rem, 125vw);
   --raw-size-moves: clamp(45rem, 62.5vw, 56.25rem);
   --raw-size-film-button: min(calc(100svh - 4.25rem), calc(100% - 4.25rem));
 
@@ -159,6 +163,7 @@
   --ground-mist: var(--raw-gradient-mist);
   --ground-art: var(--raw-gradient-art);
   --ground-panel: var(--raw-gradient-panel);
+  --ground-invite: var(--raw-gradient-invite);
   --ground-post-1: var(--raw-gradient-post-1);
   --ground-post-2: var(--raw-gradient-post-2);
   --ground-post-3: var(--raw-gradient-post-3);
@@ -184,6 +189,7 @@
 
   --gutter: var(--raw-space-gutter-phone);
   --hero-height: var(--raw-size-hero);
+  --page-top-height: var(--raw-size-page-top);
   --moves-height: var(--raw-size-moves);
   --film-button-top: var(--raw-size-film-button);
 
@@ -208,6 +214,7 @@
 @media (max-aspect-ratio: 2999/4000) {
   :root {
     --hero-height: var(--raw-size-hero-upright);
+    --page-top-height: var(--raw-size-page-top-upright);
   }
 }
 
@@ -325,6 +332,15 @@
 }
 
 /* The turning petals fade out at the edge of their square film. */
+/* A picture that melts into the card behind it: from above on phones, from the
+   left beside text. */
+@utility mask-invite {
+  mask: linear-gradient(180deg, transparent, black 55%);
+  @variant md {
+    mask: linear-gradient(90deg, transparent, black 55%);
+  }
+}
+
 @utility mask-disc {
   mask: radial-gradient(closest-side, black 95%, transparent);
 }

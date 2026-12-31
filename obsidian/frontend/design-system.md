@@ -141,14 +141,16 @@ The SumoTech theme (light only, ADR-0031), all in `src/app/globals.css`:
   `action` / `action-hover` / `on-action`, `accent`, `danger`, `surface-*`,
   the dark sections' `night-*`, `panel-*`, `menu-*`, `drawing*`, `consent-*`.
 - **Grounds** (gradients), used as `bg-(image:--ground-sky)`: `sky`, `haze`,
-  `dusk`, `dawn`, `mist`, `art`, `panel`, `post-1…3`. Petal colours: `--petal-1…8`.
+  `dusk`, `dawn`, `mist`, `art`, `panel`, `invite`, `post-1…3`. Petal colours: `--petal-1…8`.
 - **Text sizes:** `text-display`, `figure`, `title`, `subtitle`, `quote`, `card`,
   `item`, `lead`, `small` (the large ones are fluid).
 - **Shapes:** `rounded-box-sm/md/lg/xl`, `shadow-action/panel/paper/quote`,
   `px-gutter`.
 - **Fonts:** `font-sans` (Inter), `font-heading` (Lato).
 - **Variants:** `intro:` (the opening film owns the first screen) and `upright:`
-  (screens narrower than 3:4). Utility `mask-disc` softens the round film's edge.
+  (screens narrower than 3:4). Utilities: `mask-disc`
+  softens the round film's edge, `mask-invite` melts a picture into its card.
+- **Heights:** `--hero-height` (home), `--page-top-height` (inner pages).
 
 ## Motion: springs first, CSS for trivial state
 

@@ -29,7 +29,9 @@ Template: [[templates/adr-note]].
 - **No consent banner.** The site sets no cookies and has no analytics; the only
   thing remembered is that the opening film has played (`localStorage.stIntro`).
   Adding analytics means mounting `LazyCookie` again and editing the policy.
-- **In-page links use `SectionLink`** (`next/link`, `scroll={false}`), Lenis scrolls.
+- **Links use `SiteLink`** (`next/link`): on the same page Lenis scrolls, from
+  another page Next opens it and lands on the section.
+- **Inner pages open with the home still**, no film; `/about` has its own robot form.
 - **Films are plain `<video>`** with `<source media>`, a still underneath, and
   play only on screen. No film for reduced motion, data saver, 2G/3G or robots.
 - **The contact form fails loudly.** No `CONTACT_ENDPOINT` in production → 503.

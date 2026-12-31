@@ -32,7 +32,8 @@ audits text that people's runs sample mid-reveal. *Rule* (10+ sites).
 | File | Role |
 |------|------|
 | `src/utils/bot-ua.ts` | `BOT_UA` + `isBotUserAgent(ua)` — the one list (search, AI crawlers, lab tools) |
-| `src/proxy.ts` | bot on `/` → **rewrite** to `/robot-view`; a person on `/robot-view` → redirect `/` |
+| `src/proxy.ts` | bot on `/` → **rewrite** to `/robot-view`; a person on `/robot-view` → redirect `/`; the pairs are in `ROBOT_FORMS` (`/about` too) |
+| `src/app/robot-view/about/page.tsx` | `<AboutView robot />` for `/about`, exporting the same metadata |
 | `src/app/robot-view/page.tsx` | `<HomeView robot />` — inherits the root metadata, so its canonical is `/` |
 | `src/app/robots.ts` | `disallow: /robot-view` (the duplicate path; `/` is still crawled) |
 | `src/components/common/robot-view.tsx` | `RobotProvider` / `useRobot()`, `<RobotView/>` (sets `skipAnimation`, renders `<meta name="x-robot-view">`), `isRobotView()` |

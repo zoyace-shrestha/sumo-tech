@@ -1,7 +1,7 @@
+import { Header } from "@/components/site/header";
 import { ButtonLink } from "@/components/ui/button-link";
 import { hero } from "@/data/home";
 
-import { Header } from "./header";
 import { HeroTitle, Rise } from "./hero-copy";
 import { HeroFilm } from "./hero-film";
 import { HeroPicture } from "./hero-picture";
@@ -10,7 +10,7 @@ export const Hero = () => (
   <div id="top" className="relative isolate min-h-(--hero-height) overflow-clip bg-(image:--ground-sky)">
     <HeroPicture />
     <HeroFilm />
-    <Header />
+    <Rise from={-36} className="relative z-20"><Header /></Rise>
     <section aria-label="Introduction" className="relative px-5 pt-7 text-center md:px-6 md:pt-[clamp(1.25rem,3.2vw,3.5rem)]">
       <HeroTitle text={hero.headline} />
       <Rise delay={620}>

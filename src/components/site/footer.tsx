@@ -1,20 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import { ArrowRight } from "@/components/ui/icons";
 import { Accent } from "@/components/ui/headline";
 import { Reveal } from "@/components/ui/reveal";
-import { SectionLink } from "@/components/ui/section-link";
-import { footer } from "@/data/home";
+import { SiteLink } from "@/components/ui/site-link";
+import { footer } from "@/data/navigation";
 
 const LINK = "block py-1.5 underline-offset-4 hover:text-on-action hover:underline";
-
-const FooterLink = ({ label, href }: { label: string; href: string }) =>
-  href.startsWith("/") ? (
-    <Link href={href} className={LINK}>{label}</Link>
-  ) : (
-    <SectionLink href={href} className={LINK}>{label}</SectionLink>
-  );
 
 export const Footer = () => (
   <footer data-night="" className="bg-night px-gutter pb-7 pt-16 text-footer-text md:pt-24">
@@ -27,7 +19,7 @@ export const Footer = () => (
           <div key={title}>
             <h2 className="font-semibold text-on-action">{title}</h2>
             <ul className="mt-2">
-              {links.map((link) => <li key={link.label}><FooterLink {...link} /></li>)}
+              {links.map(({ label, href }) => <li key={label}><SiteLink href={href} className={LINK}>{label}</SiteLink></li>)}
             </ul>
           </div>
         ))}
@@ -40,9 +32,9 @@ export const Footer = () => (
     <div className="mt-11 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-night-line pt-4 text-small">
       <p>© {new Date().getFullYear()} {footer.owner}</p>
       <p>{footer.place}</p>
-      <SectionLink href="#top" className="inline-flex min-h-11 items-center gap-2.5 hover:text-on-action">
+      <SiteLink href="#top" className="inline-flex min-h-11 items-center gap-2.5 hover:text-on-action">
         Back to top <ArrowRight className="size-4 -rotate-90" />
-      </SectionLink>
+      </SiteLink>
     </div>
   </footer>
 );

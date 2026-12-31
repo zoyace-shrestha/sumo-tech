@@ -3,10 +3,18 @@ tags: [frontend, components, home]
 updated: 2026-12-30
 ---
 
-# Home page sections and shared UI
+# Page sections and shared UI
 
-`src/views/home.tsx` lists the sections in order; each is one file in
-`src/views/home-sections/`. Copy lives in `src/data/home.ts`.
+`src/views/home.tsx` and `src/views/about.tsx` list their sections in order; each
+is one file in `home-sections/` or `about-sections/`. Copy lives in
+`src/data/home.ts` and `src/data/about.ts`.
+
+## On every page (`src/components/site/`)
+
+`Header` (`current` marks the page in the menu), `MobileMenu`, `Footer`. Links
+come from `src/data/navigation.ts` and are absolute (`/#work`).
+
+Shared between the two pages: `Numbers`, `Portraits`, `HeroPicture`.
 
 ## Shared UI (`src/components/ui/`)
 
@@ -14,8 +22,8 @@ updated: 2026-12-30
 |---|---|
 | `Section` | A `<section>` with gutter, spacing and optional dark ground |
 | `Headline` | Heading with a plain start and an emphasised end; `split` breaks between them |
-| `ButtonLink` | Pill link to a section; `primary` / `secondary`, `small` |
-| `SectionLink` | Text link to a section of the page (keeps Back working) |
+| `ButtonLink` | Pill link to a page or section; `primary` / `secondary`, `small` |
+| `SiteLink` | Every text link to a page or section (keeps Back working) |
 | `Reveal` | Spring entrance when scrolled into view; `order` staggers |
 | `Point` | Title and text in a list |
 

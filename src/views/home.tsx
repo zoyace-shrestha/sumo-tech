@@ -1,9 +1,9 @@
 import { RobotProvider, RobotView } from "@/components/common/robot-view";
+import { Footer } from "@/components/site/footer";
 
 import { Contact } from "./home-sections/contact";
 import { Difference } from "./home-sections/difference";
 import { Faq } from "./home-sections/faq";
-import { Footer } from "./home-sections/footer";
 import { Hero } from "./home-sections/hero";
 import { Insights } from "./home-sections/insights";
 import { INTRO_SCRIPT } from "./home-sections/intro-script";

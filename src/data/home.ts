@@ -8,16 +8,6 @@
 import type { HeadlineText } from "@/components/ui/headline";
 import type { PointText } from "@/components/ui/point";
 
-export const NAV_LINKS = [
-  { label: "Services", href: "#services" },
-  { label: "Outsourcing", href: "#outsourcing" },
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Insights", href: "#insights" },
-] as const;
-
-export const START_PROJECT = { label: "Start a project", href: "#contact" } as const;
-
 export const hero = {
   headline: { start: "We design and build software that moves", accent: "business forward." },
   lead: "Product design, engineering and embedded teams for companies that need to ship, not stall. One partner from the first sketch to the live system.",
@@ -112,9 +102,10 @@ export const moves: { headline: HeadlineText; items: readonly Move[] } = {
 };
 
 /** PLACEHOLDER: the five photos are stand-ins. */
+export const TEAM_PHOTOS = [1, 2, 3, 4, 5].map((n) => `/assets/team/person-${n}.webp`);
+
 export const team = {
   headline: { start: "Add senior designers and engineers to your team,", accent: "without hiring." },
-  photos: [1, 2, 3, 4, 5].map((n) => `/assets/team/person-${n}.webp`),
   points: [
     { title: "What we’re good at", text: "Turning complicated services, rules and records into products people can use without help." },
     { title: "How we work with you", text: "Inside your tools and your standups, on one weekly rhythm, with nothing kept from you." },
@@ -186,15 +177,4 @@ export const faq = {
 export const contact = {
   headline: { start: "Have something", accent: "worth building?" },
   lead: "Tell us where the friction is. We’ll tell you what we’d do about it.",
-} as const;
-
-export const footer = {
-  headline: { start: "We design and build software that moves", accent: "business forward." },
-  lists: [
-    { title: "Studio", links: [{ label: "Services", href: "#services" }, { label: "Outsourcing", href: "#outsourcing" }, { label: "Our Work", href: "#work" }, { label: "Insights", href: "#insights" }] },
-    { title: "Company", links: [{ label: "About", href: "#about" }, { label: "Contact", href: "#contact" }] },
-    { title: "Resources", links: [{ label: "FAQ", href: "#faq" }, { label: "Privacy Policy", href: "/privacy-policy" }] },
-  ],
-  owner: "Sumo Technology",
-  place: "Kathmandu, Nepal",
 } as const;

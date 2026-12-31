@@ -4,8 +4,13 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { isBotUserAgent } from "@/utils/bot-ua";
 
+const ROBOT_FORMS: Readonly<Record<string, string>> = {
+  "/": "/robot-view",
+  "/about": "/robot-view/about",
+};
+
 /**
- * Robots get the home page at rest.
+ * Robots get the animated pages at rest.
  *
  * A crawler, an AI crawler or a lab tool (Lighthouse, PageSpeed) asking for `/`
  * is rewritten to `/robot-view`: the same view, content, metadata and
@@ -14,21 +19,25 @@ import { isBotUserAgent } from "@/utils/bot-ua";
  * is read here, not with `headers()` in the page, so the human `/` stays
  * prerendered and CDN-cached. A person who types `/robot-view` is sent to `/`.
  *
- * Add other animated routes the same way (`/about` → `/robot-view/about`) if
- * the project grows them.
+ * `/about` → `/robot-view/about` works the same way. A new animated page needs
+ * a line in `ROBOT_FORMS`, in `matcher`, and a route under `app/robot-view/`.
  */
 export function proxy(request: NextRequest) {
   const bot = isBotUserAgent(request.headers.get("user-agent"));
   const { pathname } = request.nextUrl;
-  if (pathname === "/" && bot) {
-    return NextResponse.rewrite(new URL("/robot-view", request.url));
+  if (bot) {
+    const robotForm = ROBOT_FORMS[pathname];
+    return robotForm
+      ? NextResponse.rewrite(new URL(robotForm, request.url))
+      : NextResponse.next();
   }
-  if (pathname === "/robot-view" && !bot) {
-    return NextResponse.redirect(new URL("/", request.url));
-  }
+  const page = Object.keys(ROBOT_FORMS).find(
+    (path) => ROBOT_FORMS[path] === pathname,
+  );
+  if (page) return NextResponse.redirect(new URL(page, request.url));
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/", "/robot-view"],
+  matcher: ["/", "/about", "/robot-view", "/robot-view/about"],
 };

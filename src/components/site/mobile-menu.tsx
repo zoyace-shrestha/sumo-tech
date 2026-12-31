@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 import { ButtonLink } from "@/components/ui/button-link";
-import { SectionLink } from "@/components/ui/section-link";
+import { SiteLink } from "@/components/ui/site-link";
 import { useScroll } from "@/hooks/smooth-scroll/use-scroll";
 import { useScrollLock } from "@/hooks/use-scroll-lock";
 
@@ -17,6 +17,8 @@ export interface MenuLink {
 export interface MobileMenuProps {
   links: readonly MenuLink[];
   action: MenuLink;
+  /** The page being shown. */
+  current?: string;
 }
 
 const BAR = "h-0.5 w-4 rounded-full bg-current";
@@ -26,7 +28,7 @@ const ROUND = "grid size-11 place-content-center rounded-full bg-background text
  * The full-screen menu below `lg`. A native `<dialog>`: the browser keeps focus
  * inside, closes it on Escape and draws it above everything, so no portal.
  */
-export const MobileMenu = ({ links, action }: MobileMenuProps) => {
+export const MobileMenu = ({ links, action, current }: MobileMenuProps) => {
   const dialog = useRef<HTMLDialogElement>(null);
   const target = useRef<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -49,12 +51,13 @@ export const MobileMenu = ({ links, action }: MobileMenuProps) => {
   };
   const onClose = () => {
     setOpen(false);
-    const href = target.current;
+    const [path, hash] = target.current?.split("#") ?? [];
     target.current = null;
-    if (!href) return;
+    // Another page: the link itself opens it.
+    if (!hash || path !== window.location.pathname) return;
     // The page is still locked now; two frames later it can scroll again.
     requestAnimationFrame(() =>
-      requestAnimationFrame(() => useScroll.getState().lenis?.scrollTo(href)),
+      requestAnimationFrame(() => useScroll.getState().lenis?.scrollTo(`#${hash}`)),
     );
   };
 
@@ -81,9 +84,9 @@ export const MobileMenu = ({ links, action }: MobileMenuProps) => {
           <ul>
             {rows.slice(0, links.length).map((style, i) => (
               <animated.li key={links[i].href} style={style}>
-                <SectionLink href={links[i].href} onClick={() => go(links[i].href)} className="block border-b border-menu-line py-3.5 font-heading text-subtitle leading-tight tracking-tight">
+                <SiteLink href={links[i].href} aria-current={links[i].href === current ? "page" : undefined} onClick={() => go(links[i].href)} className="block border-b border-menu-line py-3.5 font-heading text-subtitle leading-tight tracking-tight aria-[current=page]:text-accent">
                   {links[i].label}
-                </SectionLink>
+                </SiteLink>
               </animated.li>
             ))}
           </ul>

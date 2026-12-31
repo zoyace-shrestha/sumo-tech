@@ -29,14 +29,21 @@ into its own repository; the home page is built from the Figma design.
   production build answers 503 instead of pretending.
 - Brand tokens, fonts (Inter, Lato), icons and share image; fixed `rem`, light
   theme only, no consent banner. Why: ADR-0031 in [[decisions-log]].
-- New: `SectionLink`, `ButtonLink`, `Headline`, `Reveal`, `Section`, `Point`,
+- New: `SiteLink`, `ButtonLink`, `Headline`, `Reveal`, `Section`, `Point`,
   `useHydrated`.
+
+**The About page (`/about`).** `src/views/about.tsx` + `about-sections/*`, copy
+in `src/data/about.ts`, robot form at `/robot-view/about`. Header, mobile menu
+and footer moved to `src/components/site/` with links in `src/data/navigation.ts`;
+section links are now absolute (`/#work`) so they work from any page. The design's
+crystal was a draft render, so the approved white-light still is used instead.
+"Meet the team" waits for the Our People page.
 
 **Two causes worth remembering.** A `<source media>` that does not match fires
 an `error` event that React delivers to `<video onError>`: check
 `event.target === event.currentTarget`, or the film ends at once. A plain
 `<a href="#…">` leaves a history entry Next cannot restore, so Back from another
-page kept the old page on screen: use `SectionLink`.
+page kept the old page on screen: use `SiteLink`.
 
 ## 2026-10-14
 

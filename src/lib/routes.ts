@@ -69,6 +69,16 @@ export const ROUTES = [
     priority: 1,
   },
   {
+    path: "/about",
+    label: "About",
+    summary:
+      "Why SumoTech started, what the studio cares about and who clients work with.",
+    indexable: true,
+    updated: "2026-12-30",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  {
     path: "/privacy-policy",
     label: "Privacy Policy",
     summary:
