@@ -22,6 +22,10 @@ export const ArrowRight = (props: IconProps) => (
   <Icon d="M2.5 8h11M9 3.5L13.5 8 9 12.5" {...props} />
 );
 
+export const ArrowLeft = (props: IconProps) => (
+  <Icon d="M13.5 8h-11M7 3.5L2.5 8 7 12.5" {...props} />
+);
+
 export const ArrowUpRight = (props: IconProps) => (
   <Icon d="M4.5 11.5l7-7M5.5 4.5h6v6" {...props} />
 );

@@ -16,6 +16,22 @@ For *why* the conventions are what they are, see [[decisions-log]].
 
 ---
 
+## 2026-12-31
+
+**All pages.** Services, outsourcing, work, clients, our people, insights, FAQ,
+contact, message sent, terms and the 404, from the approved blue-top designs.
+Catalog: [[components/home-sections]]; decisions: ADR-0033 in [[decisions-log]].
+
+- `robot-view/[...path]` replaces one route file per page; `proxy.ts` reads the
+  route list.
+- The contact form gained a company field and "Extra team members" / "Not sure
+  yet", and opens `/message-sent` once the message is delivered.
+- `SideNav` watches a line a quarter down the window; "the first part that is
+  visible" named the wrong part on a fast scroll.
+- "Skip intro" is served with the page instead of appearing after hydration.
+- Left out, because nothing real exists yet: project results, newsletter form,
+  open jobs, unwritten articles, email and phone.
+
 ## 2026-12-30
 
 **Hosting set up for Netlify** (ADR-0032). `netlify.toml` added; the site's

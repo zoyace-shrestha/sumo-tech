@@ -52,7 +52,7 @@ here on route `/` (see [[ai-agent-guide]] / [[new-page]]).
 | `not-found.tsx` | 404 page — served with a 404 status |
 | `robots.ts` / `sitemap.ts` | Generate `/robots.txt` and `/sitemap.xml` — see [[seo-metadata]] |
 | `api/<resource>/route.ts` | API endpoints (Route Handlers) — see [[api-architecture]] |
-| `src/proxy.ts` | **Replaces `middleware.ts`** — see below. Ships with the robot-form rewrite (`matcher: ["/", "/robot-view"]`). |
+| `src/proxy.ts` | **Replaces `middleware.ts`** — see below. Ships with the robot-form rewrite (`matcher` lists every page; see [[robot-form]]). |
 
 ## `middleware.ts` is gone — it is `proxy.ts`
 

@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
 
 import { ArrowUpRight } from "@/components/ui/icons";
 import { ApiClientError, apiFetch } from "@/lib/api-client";
-import { BRIEF_KINDS, BRIEF_LIMITS } from "@/lib/brief";
-
-type Status = "idle" | "sending" | "sent";
+import { BRIEF_LIMITS, type BriefKind } from "@/lib/brief";
 
 const FIELD =
   "mt-1 block min-h-11 w-full border-b border-line-strong pb-2.5 pt-2 text-base font-normal text-foreground placeholder:text-placeholder";
@@ -18,37 +17,31 @@ const messageFor = (error: unknown): string => {
   return "Your message could not be sent. Please try again later.";
 };
 
-export const ContactForm = () => {
-  const [status, setStatus] = useState<Status>("idle");
-  const [problem, setProblem] = useState("");
-  const thanks = useRef<HTMLDivElement>(null);
+export interface ContactFormProps {
+  /** The kinds of work to choose from. */
+  kinds: readonly BriefKind[];
+  /** Also asks for the company, on the contact page. */
+  long?: boolean;
+}
 
-  useEffect(() => {
-    if (status === "sent") thanks.current?.focus();
-  }, [status]);
+export const ContactForm = ({ kinds, long = false }: ContactFormProps) => {
+  const router = useRouter();
+  const [sending, setSending] = useState(false);
+  const [problem, setProblem] = useState("");
 
   const send = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const body = JSON.stringify(Object.fromEntries(new FormData(event.currentTarget)));
-    setStatus("sending");
+    setSending(true);
     setProblem("");
     try {
       await apiFetch("/api/contact", { method: "POST", body });
-      setStatus("sent");
+      router.push("/message-sent");
     } catch (error) {
       setProblem(messageFor(error));
-      setStatus("idle");
+      setSending(false);
     }
   };
-
-  if (status === "sent") {
-    return (
-      <div ref={thanks} tabIndex={-1} role="status" className="outline-none">
-        <h3 className="font-heading text-subtitle leading-tight">Message sent</h3>
-        <p className="mt-2 text-muted">Thank you. We’ll read it and reply by email.</p>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={send} className="text-small font-medium">
@@ -63,6 +56,12 @@ export const ContactForm = () => {
           <input name="email" type="email" autoComplete="email" placeholder="jane@company.com" maxLength={BRIEF_LIMITS.email} required className={FIELD} />
         </label>
       </div>
+      {long && (
+        <label className="mt-6 block md:mt-8">
+          Company (optional)
+          <input name="company" autoComplete="organization" placeholder="Company name" maxLength={BRIEF_LIMITS.company} className={FIELD} />
+        </label>
+      )}
       <label className="mt-6 block md:mt-8">
         What are you building?
         <textarea name="about" rows={1} placeholder="A few words are enough" maxLength={BRIEF_LIMITS.about} required className={`${FIELD} field-sizing-content resize-none`} />
@@ -72,16 +71,16 @@ export const ContactForm = () => {
         <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
       <fieldset className="my-8 flex flex-wrap gap-2.5">
-        <legend className="sr-only">What kind of work?</legend>
-        {BRIEF_KINDS.map((kind, i) => (
+        <legend className={long ? "mb-3.5" : "sr-only"}>What do you need?</legend>
+        {kinds.map((kind) => (
           <label key={kind} className="flex min-h-11 cursor-pointer items-center rounded-full border border-line-chip px-4.5 font-normal transition-colors duration-[var(--duration-fast)] ease-entrance has-checked:border-foreground has-checked:bg-foreground has-checked:text-on-action has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-action-hover">
-            <input type="radio" name="kind" value={kind} defaultChecked={i === 1} className="sr-only" />
+            <input type="radio" name="kind" value={kind} defaultChecked={kind === "Web platform"} className="sr-only" />
             {kind}
           </label>
         ))}
       </fieldset>
-      <button type="submit" disabled={status === "sending"} className="inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-full bg-action px-6.5 text-base text-on-action shadow-action transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-action-hover disabled:cursor-progress disabled:opacity-60 md:w-auto">
-        {status === "sending" ? "Sending" : "Send my brief"}
+      <button type="submit" disabled={sending} className="inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-full bg-action px-6.5 text-base text-on-action shadow-action transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-action-hover disabled:cursor-progress disabled:opacity-60 md:w-auto">
+        {sending ? "Sending" : "Send my brief"}
         <ArrowUpRight />
       </button>
     </form>

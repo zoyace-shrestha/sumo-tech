@@ -6,23 +6,32 @@
  * reviewed before launch, and update it (and `LEGAL_UPDATED`) when analytics,
  * a CRM or any other service is added.
  */
+import type { HeadlineText } from "@/components/ui/headline";
 import type { LegalSection } from "@/views/legal/legal-document";
 
 export const LEGAL_UPDATED = "Last updated 30 December 2026";
 
-export const privacyPolicy: {
+export interface LegalPage {
   title: string;
+  headline: HeadlineText;
+  description: string;
   intro: string;
+  /** Shown above the text while it is unfinished. */
+  notice?: string;
   sections: readonly LegalSection[];
-} = {
+}
+
+export const privacyPolicy: LegalPage = {
   title: "Privacy Policy",
-  intro:
-    "This policy explains what we collect when you use this website, why we collect it, and the choices you have.",
+  headline: { start: "Privacy", accent: "Policy" },
+  description:
+    "What the SumoTech website collects when you use it, why we collect it, how long we keep it, and what you can ask us to do with it.",
+  intro: "What we collect, why, and what you can ask us to do with it.",
   sections: [
     {
       heading: "What we collect",
       body: [
-        "When you send the contact form we receive your name, your email address, the kind of work you chose and the message you wrote.",
+        "When you send the contact form we receive your name, your email address, your company if you give it, the kind of work you chose and the message you wrote.",
         "Like most websites, our hosting provider records standard technical information with each request — IP address, browser and device type, and the pages requested. This is used to keep the site running and secure.",
       ],
     },
@@ -50,5 +59,23 @@ export const privacyPolicy: {
         "You can ask us for a copy of what we hold about you, ask us to correct it, or ask us to delete it. Use the contact form on this site and we will respond.",
       ],
     },
+  ],
+};
+
+/** PLACEHOLDER: "Responsibility" and "Governing law" need a lawyer. Until then the page is kept out of search. */
+export const terms: LegalPage = {
+  title: "Terms and Conditions",
+  headline: { start: "Terms and", accent: "Conditions" },
+  description:
+    "The rules for using the SumoTech website: how you may use it, who owns the content, links to other sites and project work.",
+  intro: "The rules for using this website.",
+  notice: "Draft. A lawyer still has to check the final wording.",
+  sections: [
+    { heading: "Using this website", body: ["Anyone may read this website. Please don’t try to break it, overload it, or send false or harmful messages through its form."] },
+    { heading: "Our content", body: ["The text, design and SumoTech logo belong to us. Names, logos and screenshots of client projects belong to their owners. Please ask before you reuse any of it."] },
+    { heading: "Project work", body: ["Client projects are covered by their own signed agreement, not by this page."] },
+    { heading: "Links to other sites", body: ["We link to other websites, such as the projects we worked on. We don’t control them and are not responsible for what they show."] },
+    { heading: "Responsibility", body: ["Add the limits of your responsibility. This part needs legal advice."] },
+    { heading: "Governing law", body: ["Add which country’s law applies."] },
   ],
 };

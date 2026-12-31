@@ -4,7 +4,7 @@ import { SiteLink } from "./site-link";
 export interface ButtonLinkProps {
   href: string;
   children: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "white";
   /** The compact button in the menu: no arrow, no shadow. */
   small?: boolean;
   className?: string;
@@ -14,9 +14,10 @@ export interface ButtonLinkProps {
 const variants: Record<NonNullable<ButtonLinkProps["variant"]>, string> = {
   primary: "border-transparent bg-action text-on-action hover:bg-action-hover",
   secondary: "border-line bg-background text-foreground hover:border-foreground",
+  white: "border-transparent bg-on-action text-foreground hover:bg-action-white-hover",
 };
 
-/** A pill link to a section of the page. */
+/** A pill link to a page or a section. */
 export const ButtonLink = ({
   href,
   children,

@@ -13,8 +13,9 @@ export const Team = () => (
     <ul className="mt-12 flex flex-col gap-7 md:mt-16 md:flex-row md:gap-14">
       {team.points.map((point, i) => <Point key={point.title} {...point} order={i} />)}
     </ul>
-    <div className="mt-10 flex justify-center md:mt-14">
-      <ButtonLink href={team.link.href} variant="secondary" className="w-full md:w-auto">{team.link.label}</ButtonLink>
+    <div className="mt-10 flex flex-col justify-center gap-3 md:mt-14 md:flex-row">
+      <ButtonLink href={team.primary.href}>{team.primary.label}</ButtonLink>
+      <ButtonLink href={team.secondary.href} variant="secondary">{team.secondary.label}</ButtonLink>
     </div>
   </Section>
 );

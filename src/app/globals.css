@@ -43,6 +43,8 @@
   --raw-color-blue-100: #e3e8ff;
   --raw-color-blue-50: #f3f5fd;
   --raw-color-red-700: #a33b41;
+  --raw-color-cream-100: #fff1db;
+  --raw-color-cream-900: #5a3b0c;
 
   /* The eight glass petals, in the order the "four moves" film lights them. */
   --raw-color-petal-1: #7f9bff;
@@ -61,6 +63,11 @@
   --raw-gradient-mist: linear-gradient(180deg, #fff, #dde2ee);
   --raw-gradient-art: linear-gradient(160deg, #f6f7fc, #dde2ee);
   --raw-gradient-panel: linear-gradient(150deg, #455ce9, #2f4bdb);
+  /* The client projects' own colours, behind their phones. */
+  --raw-gradient-youanai: linear-gradient(150deg, #3f78e0, #142e6b);
+  --raw-gradient-nrgc: linear-gradient(150deg, #1e7f92, #093e4c);
+  --raw-gradient-nebraska-today: linear-gradient(150deg, #c8252e, #5f0d13);
+  --raw-gradient-sumo-world: linear-gradient(150deg, #ff9b2f, #ff8402);
   --raw-gradient-invite: linear-gradient(120deg, #eef1f8, #ccd5f2);
   --raw-gradient-post-1: linear-gradient(140deg, #dde2ee, #c3cdf3);
   --raw-gradient-post-2: linear-gradient(140deg, #d9dde5, #c6cbd5);
@@ -78,6 +85,7 @@
 
   /* Type grows with the window between the phone and the desktop frame. */
   --raw-type-display: clamp(2.5rem, 4.45vw, 4.5rem);
+  --raw-type-giant: clamp(8.5rem, 24vw, 22rem);
   --raw-type-figure: clamp(3.5rem, 5.6vw, 5rem);
   --raw-type-title: clamp(2.125rem, 3.34vw, 3rem);
   --raw-type-subtitle: clamp(1.625rem, 2.23vw, 2rem);
@@ -123,7 +131,11 @@
   --on-action: var(--raw-color-white);
   --action-white-hover: var(--raw-color-mist-300);
   --accent: var(--raw-color-blue-700);
+  /* Blue text on the sky ground, where the accent is too pale to read. */
+  --accent-deep: var(--raw-color-blue-800);
   --danger: var(--raw-color-red-700);
+  --surface-notice: var(--raw-color-cream-100);
+  --on-notice: var(--raw-color-cream-900);
   --surface-haze: var(--raw-color-mist-200);
   --surface-mist: var(--raw-color-mist-300);
   --surface-clock: var(--raw-color-mist-100);
@@ -163,6 +175,10 @@
   --ground-mist: var(--raw-gradient-mist);
   --ground-art: var(--raw-gradient-art);
   --ground-panel: var(--raw-gradient-panel);
+  --ground-youanai: var(--raw-gradient-youanai);
+  --ground-nrgc: var(--raw-gradient-nrgc);
+  --ground-nebraska-today: var(--raw-gradient-nebraska-today);
+  --ground-sumo-world: var(--raw-gradient-sumo-world);
   --ground-invite: var(--raw-gradient-invite);
   --ground-post-1: var(--raw-gradient-post-1);
   --ground-post-2: var(--raw-gradient-post-2);
@@ -173,6 +189,7 @@
   --lift-paper: var(--raw-shadow-paper);
   --lift-quote: var(--raw-shadow-quote);
   --type-display: var(--raw-type-display);
+  --type-giant: var(--raw-type-giant);
   --type-figure: var(--raw-type-figure);
   --type-title: var(--raw-type-title);
   --type-subtitle: var(--raw-type-subtitle);
@@ -236,7 +253,10 @@
   --color-on-action: var(--on-action);
   --color-action-white-hover: var(--action-white-hover);
   --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
   --color-danger: var(--danger);
+  --color-surface-notice: var(--surface-notice);
+  --color-on-notice: var(--on-notice);
   --color-surface-haze: var(--surface-haze);
   --color-surface-mist: var(--surface-mist);
   --color-surface-clock: var(--surface-clock);
@@ -275,6 +295,7 @@
   --shadow-paper: var(--lift-paper);
   --shadow-quote: var(--lift-quote);
   --text-display: var(--type-display);
+  --text-giant: var(--type-giant);
   --text-figure: var(--type-figure);
   --text-title: var(--type-title);
   --text-subtitle: var(--type-subtitle);

@@ -99,5 +99,5 @@ Open this folder (`obsidian/`) as an Obsidian vault. Recommended:
 
 ## This project
 
-- [[components/home-sections]] — the SumoTech home page: sections, opening film, shared UI
+- [[components/home-sections]] — the SumoTech pages: shared parts, sections, opening film
 - [[decisions-log]] → ADR-0031 — where this site differs from the starter

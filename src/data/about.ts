@@ -2,8 +2,6 @@
  * Every word on the About page. PLACEHOLDER marks what still needs the real
  * thing; the list is repeated in README.md → "Before you launch".
  */
-import { START_PROJECT } from "./navigation";
-
 export const aboutMeta = {
   title: "About our software studio in Kathmandu",
   description:
@@ -37,11 +35,10 @@ export const values = {
 /** PLACEHOLDER: the photos (`TEAM_PHOTOS` in home.ts) are stand-ins. */
 export const people = {
   headline: { start: "The people", accent: "you’ll work with." },
+  link: { label: "Meet the team", href: "/our-people" },
 } as const;
 
 export const fit = {
   headline: { start: "Let’s see if", accent: "we fit." },
   lead: "Tell us what you are working on. We’ll be honest about whether we can help.",
-  primary: START_PROJECT,
-  secondary: { label: "See our work", href: "/#work" },
 } as const;

@@ -32,8 +32,9 @@ audits text that people's runs sample mid-reveal. *Rule* (10+ sites).
 | File | Role |
 |------|------|
 | `src/utils/bot-ua.ts` | `BOT_UA` + `isBotUserAgent(ua)` — the one list (search, AI crawlers, lab tools) |
-| `src/proxy.ts` | bot on `/` → **rewrite** to `/robot-view`; a person on `/robot-view` → redirect `/`; the pairs are in `ROBOT_FORMS` (`/about` too) |
-| `src/app/robot-view/about/page.tsx` | `<AboutView robot />` for `/about`, exporting the same metadata |
+| `src/proxy.ts` | bot on any page in `lib/routes.ts` → **rewrite** to `/robot-view<path>`; a person on `/robot-view/…` → redirect to the page. `matcher` lists the first path segments and must be literal |
+| `src/app/robot-view/[...path]/page.tsx` | every inner page's robot form, static, with the page's own metadata |
+| `src/views/robot-pages.tsx` | which view belongs to which path; TypeScript asks for an entry when a route is added |
 | `src/app/robot-view/page.tsx` | `<HomeView robot />` — inherits the root metadata, so its canonical is `/` |
 | `src/app/robots.ts` | `disallow: /robot-view` (the duplicate path; `/` is still crawled) |
 | `src/components/common/robot-view.tsx` | `RobotProvider` / `useRobot()`, `<RobotView/>` (sets `skipAnimation`, renders `<meta name="x-robot-view">`), `isRobotView()` |

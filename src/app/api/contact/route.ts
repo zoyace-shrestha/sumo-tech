@@ -11,6 +11,7 @@ import { BRIEF_KINDS, BRIEF_LIMITS } from "@/lib/brief";
 const briefSchema = z.object({
   name: z.string().trim().min(1).max(BRIEF_LIMITS.name),
   email: z.email().max(BRIEF_LIMITS.email),
+  company: z.string().trim().max(BRIEF_LIMITS.company).default(""),
   about: z.string().trim().min(1).max(BRIEF_LIMITS.about),
   kind: z.enum(BRIEF_KINDS),
   /** Hidden from people. Only robots fill it in. */

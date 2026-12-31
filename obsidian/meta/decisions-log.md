@@ -17,6 +17,25 @@ Template: [[templates/adr-note]].
 
 ---
 
+## ADR-0033 — Inner pages: one shell, one robot route, copy in data
+
+**Status:** Accepted · extends ADR-0031
+
+**Decision.** Every inner view starts with `PageShell`. One static catch-all,
+`robot-view/[...path]`, serves every page's robot form through
+`views/robot-pages.tsx`. Projects, services and articles are entries in
+`src/data/`; their pages are generated from them.
+
+- `/terms-and-conditions` (a draft) and `/message-sent` are not indexed.
+- What has no real content is left out or marked "Coming soon", never linked.
+
+**Why.** A robot route file per page is easy to forget, and a forgotten one
+serves crawlers a 404. The typed list makes the build fail instead.
+
+**When building.** See "Pages and their copy" in [[components/home-sections]].
+
+---
+
 ## ADR-0032 — The site is hosted on Netlify's free plan
 
 **Status:** Accepted · 2026-12-30 · replaces Vercel as the deployment target

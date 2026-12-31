@@ -2,11 +2,16 @@
  * Every word and picture on the home page.
  *
  * PLACEHOLDER marks copy that still needs the real thing before launch: the
- * four numbers, the client quote, five answers and the team photos. The list
+ * four numbers, the client quote and the team photos. The list
  * is repeated in README.md → "Before you launch".
  */
 import type { HeadlineText } from "@/components/ui/headline";
 import type { PointText } from "@/components/ui/point";
+
+import { POSTS } from "./insights";
+import { PROJECT_CARDS } from "./projects";
+import { SERVICES } from "./services";
+import { FAQ_GROUPS } from "./support";
 
 export const hero = {
   headline: { start: "We design and build software that moves", accent: "business forward." },
@@ -22,15 +27,10 @@ export const promise = {
   clients: ["Mississippi SOS", "youanai", "Nebraska DEE", "NRGC", "Nebraska Agriculture", "bhoome"],
 } as const;
 
-export const services: { headline: HeadlineText; items: readonly PointText[] } = {
+export const services: { headline: HeadlineText; items: readonly PointText[]; all: string } = {
   headline: { start: "What we do", accent: "for your business." },
-  items: [
-    { title: "Product design", text: "For tools people avoid because they are hard to use." },
-    { title: "Web platforms", text: "For visitors who can’t find what they came for." },
-    { title: "Custom software", text: "For processes that still live in spreadsheets." },
-    { title: "AI and automation", text: "For work your team repeats every week." },
-    { title: "Embedded teams", text: "For roadmaps bigger than the team behind them." },
-  ],
+  items: SERVICES.map(({ title, text }) => ({ title, text })),
+  all: "Explore all services",
 };
 
 export const difference = {
@@ -61,7 +61,7 @@ export const nepal = {
     { title: "Senior skills, sensible cost", text: "Put more of your budget into the product and less into overhead." },
     { title: "One team, one rhythm", text: "Shared standups, shared boards and a weekly release you can see." },
   ],
-  link: { label: "See how outsourcing works", href: "#moves" },
+  link: { label: "See how outsourcing works", href: "/outsourcing" },
   clock: {
     title: "A working day that hands over",
     note: "Each team’s local hours, on a New York winter clock",
@@ -111,30 +111,17 @@ export const team = {
     { title: "How we work with you", text: "Inside your tools and your standups, on one weekly rhythm, with nothing kept from you." },
     { title: "What we care about", text: "Plain answers, careful work, and leaving your team able to run what we build." },
   ],
-  link: { label: "Work with our people", href: "#contact" },
+  primary: { label: "Meet the team", href: "/our-people" },
+  secondary: { label: "Work with our people", href: "/outsourcing" },
 } as const;
 
-export interface Project {
-  name: string;
-  text: string;
-  industry: string;
-  kinds: readonly string[];
-  url: string;
-  image: string;
-}
-
-export const work: { headline: HeadlineText; all: string; projects: readonly Project[]; also: string } = {
+export const work = {
   headline: { start: "Ideas turned into", accent: "impact." },
   all: "All work",
-  projects: [
-    { name: "Mississippi Secretary of State", text: "A statewide public service, from elections to business filings.", industry: "Government", kinds: ["Design", "Development"], url: "https://www.sos.ms.gov/", image: "/assets/work/mississippi-secretary-of-state.webp" },
-    { name: "Youanai", text: "Six AI marketing tools built on one shared brain.", industry: "Product", kinds: ["AI"], url: "https://youanai.com/", image: "/assets/work/youanai.webp" },
-    { name: "Nebraska Racing and Gaming", text: "The public website of the Nebraska Racing and Gaming Commission.", industry: "Government", kinds: ["Design", "Development"], url: "https://nrgc.nebraska.gov/", image: "/assets/work/nebraska-racing-and-gaming.webp" },
-    { name: "Nebraska Today", text: "The news site of the University of Nebraska–Lincoln.", industry: "Education", kinds: ["Design", "Development"], url: "https://news.unl.edu/", image: "/assets/work/nebraska-today.webp" },
-    { name: "Sumo World", text: "The website of a women-led hotel linen supplier in Kathmandu.", industry: "Hospitality", kinds: ["Design", "Development"], url: "https://sumoworld.com.np/", image: "/assets/work/sumo-world.webp" },
-  ],
+  projects: PROJECT_CARDS,
   also: "Also: Nebraska Environment and Energy, Nebraska Agriculture, Drupal Contribution and Bhoo.me",
-};
+  more: { label: "View all work", href: "/work" },
+} as const;
 
 /** PLACEHOLDER: a real quote, name, role and photo. */
 export const quote = {
@@ -145,36 +132,28 @@ export const quote = {
   photoLabel: "Photo",
 } as const;
 
-/** The articles are planned, not written; add a link to each once it exists. */
 export const insights = {
   headline: { start: "Ideas worth", accent: "passing on." },
-  posts: [
-    { title: "How to brief an outsourced team so work starts well", topic: "Outsourcing" },
-    { title: "When a spreadsheet should become software", topic: "Product" },
-    { title: "Where AI saves a small team real time", topic: "Technology" },
-  ],
+  posts: POSTS.slice(0, 3),
 } as const;
 
-/** PLACEHOLDER: five of the six answers. */
-const ANSWER_NEEDED = "Add your answer here.";
+const pick = (...questions: readonly string[]) =>
+  FAQ_GROUPS.flatMap(({ items }) => items).filter(({ question }) => questions.includes(question));
 
 export const faq = {
   headline: { start: "Questions,", accent: "answered." },
-  columns: [
-    [
-      { question: "What does Sumo Technology do?", answer: "Sumo is a design and engineering partner. We work with ambitious teams to define, design and build digital products, then stay involved to measure, iterate and scale what works." },
-      { question: "How do engagements usually start?", answer: ANSWER_NEEDED },
-      { question: "How long does a project take?", answer: ANSWER_NEEDED },
-    ],
-    [
-      { question: "Do you work alongside in-house teams?", answer: ANSWER_NEEDED },
-      { question: "What happens after launch?", answer: ANSWER_NEEDED },
-      { question: "How do you price work?", answer: ANSWER_NEEDED },
-    ],
-  ],
+  items: pick(
+    "What does Sumo Technology do?",
+    "How do engagements usually start?",
+    "How long does a project take?",
+    "How do you price work?",
+    "Do you work alongside in-house teams?",
+    "What happens after launch?",
+  ),
 } as const;
 
 export const contact = {
   headline: { start: "Have something", accent: "worth building?" },
   lead: "Tell us where the friction is. We’ll tell you what we’d do about it.",
+  kinds: ["Product design", "Web platform", "Not sure yet"],
 } as const;

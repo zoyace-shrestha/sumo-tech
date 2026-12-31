@@ -26,16 +26,22 @@ const WorkingDay = () => {
   );
 };
 
-export const Nepal = () => (
+/** `beside` is the outsourcing page's form: the headline shares the left column. */
+export const Nepal = ({ beside = false }: { beside?: boolean }) => (
   <Section id="outsourcing" labelledBy="nepal-title">
-    <Headline id="nepal-title" text={nepal.headline} />
-    <Reveal tag="p" className="mt-3 max-w-170 text-lead">{nepal.lead}</Reveal>
-    <div className="mt-12 flex flex-col gap-12 md:mt-16 lg:flex-row lg:justify-between lg:gap-20">
+    {!beside && (
+      <>
+        <Headline id="nepal-title" text={nepal.headline} />
+        <Reveal tag="p" className="mt-3 max-w-170 text-lead">{nepal.lead}</Reveal>
+      </>
+    )}
+    <div className={`flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-20 ${beside ? "" : "mt-12 md:mt-16"}`}>
       <div className="lg:w-[40%]">
+        {beside && <Headline id="nepal-title" text={nepal.headline} className="mb-7" />}
         <ul className="grid gap-7">
           {nepal.points.map((point, i) => <Point key={point.title} {...point} order={i} />)}
         </ul>
-        <ButtonLink href={nepal.link.href} variant="secondary" className="mt-8 w-full md:w-auto">{nepal.link.label}</ButtonLink>
+        {!beside && <ButtonLink href={nepal.link.href} variant="secondary" className="mt-8 w-full md:w-auto">{nepal.link.label}</ButtonLink>}
       </div>
       <Reveal className="flex flex-col justify-center rounded-box-lg bg-surface-clock px-5 py-6 md:p-11 lg:w-165 lg:rounded-box-xl">
         <h3 className="text-item font-medium leading-snug text-foreground">{nepal.clock.title}</h3>

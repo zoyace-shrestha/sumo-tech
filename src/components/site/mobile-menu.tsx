@@ -12,13 +12,13 @@ import { useScrollLock } from "@/hooks/use-scroll-lock";
 export interface MenuLink {
   label: string;
   href: string;
+  /** `page` for the page being shown, `true` for the section it belongs to. */
+  current?: "page" | "true";
 }
 
 export interface MobileMenuProps {
   links: readonly MenuLink[];
   action: MenuLink;
-  /** The page being shown. */
-  current?: string;
 }
 
 const BAR = "h-0.5 w-4 rounded-full bg-current";
@@ -28,7 +28,7 @@ const ROUND = "grid size-11 place-content-center rounded-full bg-background text
  * The full-screen menu below `lg`. A native `<dialog>`: the browser keeps focus
  * inside, closes it on Escape and draws it above everything, so no portal.
  */
-export const MobileMenu = ({ links, action, current }: MobileMenuProps) => {
+export const MobileMenu = ({ links, action }: MobileMenuProps) => {
   const dialog = useRef<HTMLDialogElement>(null);
   const target = useRef<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -84,7 +84,7 @@ export const MobileMenu = ({ links, action, current }: MobileMenuProps) => {
           <ul>
             {rows.slice(0, links.length).map((style, i) => (
               <animated.li key={links[i].href} style={style}>
-                <SiteLink href={links[i].href} aria-current={links[i].href === current ? "page" : undefined} onClick={() => go(links[i].href)} className="block border-b border-menu-line py-3.5 font-heading text-subtitle leading-tight tracking-tight aria-[current=page]:text-accent">
+                <SiteLink href={links[i].href} aria-current={links[i].current} onClick={() => go(links[i].href)} className="block border-b border-menu-line py-3.5 font-heading text-subtitle leading-tight tracking-tight aria-[current]:text-accent">
                   {links[i].label}
                 </SiteLink>
               </animated.li>
