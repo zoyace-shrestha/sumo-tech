@@ -17,6 +17,31 @@ Template: [[templates/adr-note]].
 
 ---
 
+## ADR-0032 — The site is hosted on Netlify's free plan
+
+**Status:** Accepted · 2026-12-30 · replaces Vercel as the deployment target
+
+**Decision.** Netlify builds and serves the site from GitHub. `netlify.toml` holds
+the build command; the Next.js adapter is Netlify's own and is not pinned.
+
+**Why.** It must be free and it is a business site. Vercel's free plan is for
+personal, non-commercial use; Netlify's allows commercial projects. Cloudflare's
+static files answer range requests with the whole file by default, which can
+break films in Safari.
+
+**When building.**
+
+- **300 credits a month, a hard limit:** 15 per production deploy, 20 per GB of
+  traffic. At zero the site goes offline until the next cycle. Previews are free,
+  so check work on a preview and merge in batches. The films are the traffic.
+- **`proxy.ts` is the risk.** Netlify's adapter has open bugs packaging it
+  (opennextjs-netlify issues 3575 and 3562); reports differ, one passes on Linux
+  and fails on Windows. If the Netlify build fails at "Edge Functions bundling",
+  that is the cause. Fallback to try: the same user-agent rule as `beforeFiles`
+  rewrites with `has` in `next.config.ts`.
+
+---
+
 ## ADR-0031 — The SumoTech site: what differs from the starter
 
 **Status:** Accepted

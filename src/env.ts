@@ -42,6 +42,13 @@ const serverSchema = z.object({
   VERCEL_PROJECT_PRODUCTION_URL: optionalString(),
   /** `production` | `preview` | `development` on Vercel builds (system variable). */
   VERCEL_ENV: optionalString(),
+  /** `"true"` on Netlify builds (system variable). */
+  NETLIFY: optionalString(),
+  /**
+   * Netlify's deploy context: `production` | `deploy-preview` |
+   * `branch-deploy` | `dev`. A generic name, so only trust it with `NETLIFY`.
+   */
+  CONTEXT: optionalString(),
   /**
    * Search Console's HTML-tag verification code (the `content` value only).
    * Renders `<meta name="google-site-verification">` — see `src/lib/site.ts`.
@@ -67,6 +74,8 @@ export function getServerEnv() {
     CONTACT_ENDPOINT: process.env.CONTACT_ENDPOINT,
     VERCEL_PROJECT_PRODUCTION_URL: process.env.VERCEL_PROJECT_PRODUCTION_URL,
     VERCEL_ENV: process.env.VERCEL_ENV,
+    NETLIFY: process.env.NETLIFY,
+    CONTEXT: process.env.CONTEXT,
     GOOGLE_SITE_VERIFICATION: process.env.GOOGLE_SITE_VERIFICATION,
     BING_SITE_VERIFICATION: process.env.BING_SITE_VERIFICATION,
   });

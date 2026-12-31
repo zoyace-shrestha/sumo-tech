@@ -15,7 +15,7 @@ handle, author, theme/background colours, locale. The metadata generator,
 > [!important] Fill it in first — it fails loud
 > Every value starting `TODO:` is a placeholder. In dev the tab title says
 > `TODO: …`; every build prints `⚠ siteConfig has placeholder values: …`; a
-> **Vercel production build throws** (`VERCEL_ENV=production`). The old quiet
+> **Vercel or Netlify production build throws** (`VERCEL_ENV` / `CONTEXT` = `production`). The old quiet
 > placeholders ("New Project", `@newproject`) shipped as live titles, OG cards
 > and JSON-LD names, and Lighthouse still scored SEO 100 — a title *existed*.
 

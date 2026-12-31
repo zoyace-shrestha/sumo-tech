@@ -54,19 +54,20 @@ through [[optimize-3d-scene]] before this gate, not after.
 
 ## Deployment target
 
-**Vercel.** Route handlers run on Fluid Compute (Node.js) — do not use the Edge
-runtime, and note that Next 16 removed it from `proxy.ts` anyway (see [[routing]]).
+**Netlify, free plan** ([[decisions-log]] ADR-0032). Settings are in `netlify.toml`.
+Route handlers run as Node.js functions — do not use the Edge runtime (see [[routing]]).
 
-- `vercel` for a preview, `vercel --prod` for production, or the Git integration.
-- Production env vars must be set for the **Production** environment specifically,
-  not only Preview. A missing var fails the zod parse in `src/env.ts` at boot —
-  which is intended, so check before launch rather than discovering it live.
-- The site's origin falls back `NEXT_PUBLIC_SITE_URL` → Vercel's
-  `VERCEL_PROJECT_PRODUCTION_URL` → localhost. Set `NEXT_PUBLIC_SITE_URL` when the
-  canonical domain differs from Vercel's production domain. Empty optional vars
-  copied from `.env.example` must parse as unset, not `""`.
-- A deploy stuck at `BLOCKED` / `TEAM_ACCESS_REQUIRED` is usually a repo-local
-  `git config user.email` outside the Vercel team.
+- A push to `main` is a production deploy (15 of 300 monthly credits); a pull
+  request gets a free preview. Check on the preview, then merge.
+- The contact form needs `CONTACT_ENDPOINT` in the project's environment
+  variables, or it answers 503. Change a variable → deploy again.
+- The site's origin falls back `NEXT_PUBLIC_SITE_URL` → Netlify's `URL` (its main
+  address, custom domain included) → localhost. Empty optional vars copied from
+  `.env.example` must parse as unset, not `""`.
+- A build that stops at "Edge Functions bundling" is the `proxy.ts` packaging bug
+  in ADR-0032.
+- After the first deploy check the robot form:
+  `curl -sA GPTBot <url>/` must show the copy, and films must play in Safari.
 - With Payload: migrations run against the **direct** connection, and `push` is
   `false` in production — see [[cms-payload]].
 

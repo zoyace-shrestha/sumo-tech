@@ -22,6 +22,8 @@ Rules for handling configuration and secrets.
 | `NEXT_PUBLIC_SITE_URL` | public | Site origin (no trailing slash). Drives canonical URLs, OG/Twitter tags, `robots.txt`, `sitemap.xml`, JSON-LD. Unset → `VERCEL_PROJECT_PRODUCTION_URL` → `http://localhost:3000`. **Set it for a custom domain.** See [[seo-metadata]] → Origin. |
 | `VERCEL_PROJECT_PRODUCTION_URL` | server-only (Vercel system) | The project's production domain, no scheme, set by Vercel at build time — the origin fallback. Not set by hand; for a local check: `VERCEL_PROJECT_PRODUCTION_URL=x.vercel.app next build`. |
 | `VERCEL_ENV` | server-only (Vercel system) | `production` / `preview` / `development`. A `production` build **fails** while `siteConfig` holds `TODO:` placeholders. |
+| `NETLIFY`, `CONTEXT` | server-only (Netlify system) | On a Netlify build `NETLIFY` is `true` and `CONTEXT` is `production` / `deploy-preview` / `branch-deploy`. A `production` build **fails** while `siteConfig` holds `TODO:` placeholders. |
+| `URL` | build command only (Netlify system) | The site's main address. `netlify.toml` passes it as `NEXT_PUBLIC_SITE_URL` when that is unset. |
 | `CONTACT_ENDPOINT` | server-only | Optional upstream the `/api/contact` route forwards leads to (CRM / webhook). When unset, production answers 503 so no lead is lost silently; development accepts and drops them. |
 | `GOOGLE_SITE_VERIFICATION` | server-only | Search Console's HTML-tag code (the `content` value). Renders `<meta name="google-site-verification">` on every page via `siteConfig.verification`. Optional. See [[seo-metadata]]. |
 | `BING_SITE_VERIFICATION` | server-only | Bing Webmaster Tools' code — renders `<meta name="msvalidate.01">`. Optional. |

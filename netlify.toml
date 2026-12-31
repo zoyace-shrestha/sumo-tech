@@ -1,0 +1,10 @@
+# 📖 Docs: obsidian/workflows/ship.md (Netlify), ADR-0032
+# Node comes from .nvmrc, yarn from yarn.lock, and Netlify adds its Next.js
+# adapter by itself (don't pin it).
+
+[build]
+  # NEXT_PUBLIC_* is inlined at build time, so the site's origin must be known
+  # here. Netlify's own URL (the main address, custom domain included) is the
+  # fallback when NEXT_PUBLIC_SITE_URL isn't set in the project's settings.
+  command = "NEXT_PUBLIC_SITE_URL=\"${NEXT_PUBLIC_SITE_URL:-$URL}\" yarn build"
+  publish = ".next"

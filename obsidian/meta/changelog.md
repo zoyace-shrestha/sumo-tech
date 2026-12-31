@@ -18,6 +18,10 @@ For *why* the conventions are what they are, see [[decisions-log]].
 
 ## 2026-12-30
 
+**Hosting set up for Netlify** (ADR-0032). `netlify.toml` added; the site's
+address falls back to Netlify's `URL` at build time; a Netlify production build
+fails on `TODO:` values, as Vercel's did. Not deployed yet.
+
 **The SumoTech website starts here.** Cut from the starter (commit `b47a578`)
 into its own repository; the home page is built from the Figma design.
 

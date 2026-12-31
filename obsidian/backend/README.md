@@ -41,7 +41,7 @@ Also: add deps to [[tech-stack]], record an ADR in [[decisions-log]], update
 [[data-flow]], add a [[changelog]] entry.
 
 > [!tip] Deployment target
-> The repo targets **Vercel**. Route handlers run on Fluid Compute (Node.js) —
+> The repo targets **Netlify** (ADR-0032). Route handlers run on Node.js functions —
 > do not use the Edge runtime (Next 16 removed it from `proxy.ts` regardless).
 > See [[ship]] for the launch gate.
 

@@ -10,9 +10,9 @@
  * or from a plain constants module.
  *
  * ⚠️ Every `TODO:` value below is a placeholder. They render loudly in dev (the
- * tab title says TODO), warn on every build, and **fail a Vercel production
- * build** — production sites measured with the old quiet placeholders shipped
- * "New Project" as their title, OG card and JSON-LD name, and Lighthouse still
+ * tab title says TODO), warn on every build, and **fail a Vercel or Netlify
+ * production build** — production sites measured with the old quiet
+ * placeholders shipped "New Project" as their title, OG card and JSON-LD name, and Lighthouse still
  * scored SEO 100 because a title *existed*.
  */
 import { getServerEnv, publicEnv } from "@/env";
@@ -171,7 +171,10 @@ const unset = Object.entries(siteConfig)
 
 if (unset.length > 0) {
   const message = `siteConfig has placeholder values: ${unset.join(", ")} — set them in src/lib/site.ts`;
-  if (serverEnv.VERCEL_ENV === "production") throw new Error(message);
+  const isProductionDeploy =
+    serverEnv.VERCEL_ENV === "production" ||
+    (serverEnv.NETLIFY === "true" && serverEnv.CONTEXT === "production");
+  if (isProductionDeploy) throw new Error(message);
   const flagged = globalThis as { __siteConfigWarned?: boolean };
   if (!flagged.__siteConfigWarned) {
     flagged.__siteConfigWarned = true;
