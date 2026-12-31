@@ -1,0 +1,339 @@
+/* `source("../")` limits class detection to `src/` (this file lives in src/app).
+   Without it Tailwind v4 scans the whole repo — including obsidian/ and .claude/,
+   where documented class *patterns* like duration-[var(--duration-*)] parse as
+   real candidates and emit CSS warnings. Docs are not a source of utilities. */
+@import "tailwindcss" source("../");
+
+/* ---------------------------------------------------------------------------
+   TIER 1 — PRIMITIVES (`--raw-*`). The only tier with literal values, taken
+   from the SumoTech Figma file (home page, desktop 1440 and phone 390).
+   --------------------------------------------------------------------------- */
+:root {
+  --raw-color-white: #ffffff;
+  --raw-color-ink-900: #1c1d20;
+  --raw-color-ink-800: #27282d;
+  --raw-color-ink-750: #24262d;
+  --raw-color-ink-700: #31333a;
+  --raw-color-ink-600: #454852;
+  --raw-color-ink-500: #5a5e66;
+  --raw-color-ink-650: #3c4049;
+  --raw-color-ink-450: #6b6f78;
+  --raw-color-ink-400: #8b909a;
+  --raw-color-ink-350: #8e9094;
+  --raw-color-ink-300: #a9adb6;
+  --raw-color-ink-250: #c4c7ce;
+  --raw-color-ink-200: #d9dbe1;
+  --raw-color-mist-50: #f6f7fc;
+  --raw-color-mist-100: #f3f5fa;
+  --raw-color-mist-200: #eef1f8;
+  --raw-color-mist-250: #e7ebf7;
+  --raw-color-mist-300: #dde2ee;
+  --raw-color-mist-350: #e0e5f0;
+  --raw-color-mist-400: #d5d9e2;
+  --raw-color-mist-500: #c3c8d4;
+  --raw-color-mist-150: #e9edfb;
+  --raw-color-blue-800: #2239b4;
+  --raw-color-blue-700: #2f4bdb;
+  --raw-color-blue-600: #455ce9;
+  --raw-color-blue-500: #5267e8;
+  --raw-color-blue-400: #8c9af3;
+  --raw-color-blue-300: #8ea2ff;
+  --raw-color-blue-200: #c6cee6;
+  --raw-color-blue-150: #d3daf6;
+  --raw-color-blue-100: #e3e8ff;
+  --raw-color-blue-50: #f3f5fd;
+  --raw-color-red-700: #a33b41;
+
+  /* The eight glass petals, in the order the "four moves" film lights them. */
+  --raw-color-petal-1: #7f9bff;
+  --raw-color-petal-2: #b79aff;
+  --raw-color-petal-3: #ff9fc6;
+  --raw-color-petal-4: #ff8dc0;
+  --raw-color-petal-5: #ffa53d;
+  --raw-color-petal-6: #f0cb55;
+  --raw-color-petal-7: #b9e04a;
+  --raw-color-petal-8: #8ccbff;
+
+  --raw-gradient-sky: linear-gradient(180deg, #b9c7f6 0, #c1cdf7 24%, #d3ddf8 58%, #fff 100%);
+  --raw-gradient-haze: linear-gradient(180deg, #fff 0, #e7ebf7 62%, #fff 100%);
+  --raw-gradient-dusk: linear-gradient(180deg, #fff 0, #8e9094 100%);
+  --raw-gradient-dawn: linear-gradient(180deg, #fff, #eef1f8);
+  --raw-gradient-mist: linear-gradient(180deg, #fff, #dde2ee);
+  --raw-gradient-art: linear-gradient(160deg, #f6f7fc, #dde2ee);
+  --raw-gradient-panel: linear-gradient(150deg, #455ce9, #2f4bdb);
+  --raw-gradient-post-1: linear-gradient(140deg, #dde2ee, #c3cdf3);
+  --raw-gradient-post-2: linear-gradient(140deg, #d9dde5, #c6cbd5);
+  --raw-gradient-post-3: linear-gradient(140deg, #e6e0f5, #c6cdf6);
+
+  --raw-shadow-action: 0 10px 24px rgb(47 75 219 / 0.28);
+  --raw-shadow-panel: 0 24px 60px rgb(47 75 219 / 0.3);
+  --raw-shadow-paper: 0 14px 34px rgb(28 29 32 / 0.13);
+  --raw-shadow-quote: 0 20px 50px rgb(28 29 32 / 0.08);
+
+  --raw-radius-sm: 0.75rem;
+  --raw-radius-md: 1.125rem;
+  --raw-radius-lg: 1.75rem;
+  --raw-radius-xl: 2rem;
+
+  /* Type grows with the window between the phone and the desktop frame. */
+  --raw-type-display: clamp(2.5rem, 4.45vw, 4.5rem);
+  --raw-type-figure: clamp(3.5rem, 5.6vw, 5rem);
+  --raw-type-title: clamp(2.125rem, 3.34vw, 3rem);
+  --raw-type-subtitle: clamp(1.625rem, 2.23vw, 2rem);
+  --raw-type-quote: clamp(1.5rem, 2.09vw, 1.875rem);
+  --raw-type-card: clamp(1.375rem, 1.95vw, 1.75rem);
+  --raw-type-item: clamp(1.25rem, 1.53vw, 1.375rem);
+  --raw-type-lead: clamp(1.125rem, 1.39vw, 1.25rem);
+  --raw-type-small: 0.875rem;
+
+  /* Side padding that also centres the 1240px column. */
+  --raw-space-gutter-phone: 1.25rem;
+  --raw-space-gutter: max(clamp(1.25rem, 6.944vw, 6.25rem), calc(50% - 38.75rem));
+  /* The hero keeps the shape of its film: 1920x1360, and 1320x2762 upright. */
+  --raw-size-hero: max(100svh, 70.8333vw);
+  --raw-size-hero-upright: max(100svh, 209.23vw);
+  --raw-size-moves: clamp(45rem, 62.5vw, 56.25rem);
+  --raw-size-film-button: min(calc(100svh - 4.25rem), calc(100% - 4.25rem));
+
+  --raw-duration-fast: 180ms;
+  --raw-duration-normal: 350ms;
+}
+
+/* ---------------------------------------------------------------------------
+   TIER 2 — SEMANTIC. Purpose, not appearance; always `var(--raw-*)`.
+   The design is light only, so there is no dark-mode override.
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --background: var(--raw-color-white);
+  --foreground: var(--raw-color-ink-900);
+  --muted: var(--raw-color-ink-500);
+  --soft: var(--raw-color-ink-650);
+  --placeholder: var(--raw-color-ink-450);
+  --line: var(--raw-color-mist-400);
+  --line-strong: var(--raw-color-ink-400);
+  --line-chip: var(--raw-color-mist-500);
+  --action: var(--raw-color-blue-700);
+  --action-hover: var(--raw-color-blue-800);
+  --on-action: var(--raw-color-white);
+  --action-white-hover: var(--raw-color-mist-300);
+  --accent: var(--raw-color-blue-700);
+  --danger: var(--raw-color-red-700);
+  --surface-haze: var(--raw-color-mist-200);
+  --surface-mist: var(--raw-color-mist-300);
+  --surface-clock: var(--raw-color-mist-100);
+  --surface-track: var(--raw-color-mist-350);
+  --surface-tag: var(--raw-color-blue-50);
+  --line-tag: var(--raw-color-blue-150);
+  --panel-figures: var(--raw-color-blue-500);
+  --panel-line: var(--raw-color-blue-400);
+  --panel-text: var(--raw-color-blue-100);
+  --night: var(--raw-color-ink-900);
+  --night-raised: var(--raw-color-ink-800);
+  --night-tag: var(--raw-color-ink-750);
+  --night-chip: var(--raw-color-ink-700);
+  --night-line: var(--raw-color-ink-600);
+  --night-text: var(--raw-color-ink-250);
+  --night-quiet: var(--raw-color-ink-300);
+  --night-accent: var(--raw-color-blue-300);
+  --footer-text: var(--raw-color-ink-200);
+  --menu-surface: var(--raw-color-mist-150);
+  --menu-foreground: var(--raw-color-ink-900);
+  --menu-line: var(--raw-color-blue-200);
+  --drawing: var(--raw-color-blue-700);
+  --drawing-ground: var(--raw-color-mist-50);
+  --petal-1: var(--raw-color-petal-1);
+  --petal-2: var(--raw-color-petal-2);
+  --petal-3: var(--raw-color-petal-3);
+  --petal-4: var(--raw-color-petal-4);
+  --petal-5: var(--raw-color-petal-5);
+  --petal-6: var(--raw-color-petal-6);
+  --petal-7: var(--raw-color-petal-7);
+  --petal-8: var(--raw-color-petal-8);
+
+  --ground-sky: var(--raw-gradient-sky);
+  --ground-haze: var(--raw-gradient-haze);
+  --ground-dusk: var(--raw-gradient-dusk);
+  --ground-dawn: var(--raw-gradient-dawn);
+  --ground-mist: var(--raw-gradient-mist);
+  --ground-art: var(--raw-gradient-art);
+  --ground-panel: var(--raw-gradient-panel);
+  --ground-post-1: var(--raw-gradient-post-1);
+  --ground-post-2: var(--raw-gradient-post-2);
+  --ground-post-3: var(--raw-gradient-post-3);
+
+  --lift-action: var(--raw-shadow-action);
+  --lift-panel: var(--raw-shadow-panel);
+  --lift-paper: var(--raw-shadow-paper);
+  --lift-quote: var(--raw-shadow-quote);
+  --type-display: var(--raw-type-display);
+  --type-figure: var(--raw-type-figure);
+  --type-title: var(--raw-type-title);
+  --type-subtitle: var(--raw-type-subtitle);
+  --type-quote: var(--raw-type-quote);
+  --type-card: var(--raw-type-card);
+  --type-item: var(--raw-type-item);
+  --type-lead: var(--raw-type-lead);
+  --type-small: var(--raw-type-small);
+
+  --corner-sm: var(--raw-radius-sm);
+  --corner-md: var(--raw-radius-md);
+  --corner-lg: var(--raw-radius-lg);
+  --corner-xl: var(--raw-radius-xl);
+
+  --gutter: var(--raw-space-gutter-phone);
+  --hero-height: var(--raw-size-hero);
+  --moves-height: var(--raw-size-moves);
+  --film-button-top: var(--raw-size-film-button);
+
+  --duration-fast: var(--raw-duration-fast);
+  --duration-normal: var(--raw-duration-normal);
+
+  /* Consent banner — kept for the day analytics is added; not mounted now. */
+  --consent-surface: var(--background);
+  --consent-text: var(--foreground);
+  --consent-action: var(--action);
+  --consent-action-text: var(--on-action);
+  --consent-radius: var(--raw-radius-lg);
+  --consent-radius-control: var(--raw-radius-xl);
+}
+
+@media (width >= 48rem) {
+  :root {
+    --gutter: var(--raw-space-gutter);
+  }
+}
+
+@media (max-aspect-ratio: 2999/4000) {
+  :root {
+    --hero-height: var(--raw-size-hero-upright);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   THEME BINDINGS — every entry points at a semantic token. `inline` is
+   required. There is no --duration-* namespace: use duration-[var(--duration-fast)].
+   --------------------------------------------------------------------------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-placeholder: var(--placeholder);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-chip: var(--line-chip);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-action-white-hover: var(--action-white-hover);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-surface-haze: var(--surface-haze);
+  --color-surface-mist: var(--surface-mist);
+  --color-surface-clock: var(--surface-clock);
+  --color-surface-track: var(--surface-track);
+  --color-surface-tag: var(--surface-tag);
+  --color-line-tag: var(--line-tag);
+  --color-panel-figures: var(--panel-figures);
+  --color-panel-line: var(--panel-line);
+  --color-panel-text: var(--panel-text);
+  --color-night: var(--night);
+  --color-night-raised: var(--night-raised);
+  --color-night-tag: var(--night-tag);
+  --color-night-chip: var(--night-chip);
+  --color-night-line: var(--night-line);
+  --color-night-text: var(--night-text);
+  --color-night-quiet: var(--night-quiet);
+  --color-night-accent: var(--night-accent);
+  --color-footer-text: var(--footer-text);
+  --color-menu-surface: var(--menu-surface);
+  --color-menu-foreground: var(--menu-foreground);
+  --color-menu-line: var(--menu-line);
+  --color-drawing: var(--drawing);
+  --color-drawing-ground: var(--drawing-ground);
+  --color-consent-surface: var(--consent-surface);
+  --color-consent-text: var(--consent-text);
+  --color-consent-action: var(--consent-action);
+  --color-consent-action-text: var(--consent-action-text);
+  --radius-consent: var(--consent-radius);
+  --radius-consent-control: var(--consent-radius-control);
+  --radius-box-sm: var(--corner-sm);
+  --radius-box-md: var(--corner-md);
+  --radius-box-lg: var(--corner-lg);
+  --radius-box-xl: var(--corner-xl);
+  --shadow-action: var(--lift-action);
+  --shadow-panel: var(--lift-panel);
+  --shadow-paper: var(--lift-paper);
+  --shadow-quote: var(--lift-quote);
+  --text-display: var(--type-display);
+  --text-figure: var(--type-figure);
+  --text-title: var(--type-title);
+  --text-subtitle: var(--type-subtitle);
+  --text-quote: var(--type-quote);
+  --text-card: var(--type-card);
+  --text-item: var(--type-item);
+  --text-lead: var(--type-lead);
+  --text-small: var(--type-small);
+  --spacing-gutter: var(--gutter);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-lato);
+
+  /* Leading floor for clipped TextEngine reveals — see
+     obsidian/frontend/text-engine.md → "Alignment & line-height". */
+  --leading-display: 1.1;
+
+  --ease-entrance: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* While the opening film owns the first screen (set before paint, home-sections/intro.ts). */
+@custom-variant intro (html[data-intro] &);
+@custom-variant upright (@media (max-aspect-ratio: 2999/4000));
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--muted);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    line-height: 1.625;
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+  }
+
+  :is(a, button, summary, input, textarea):focus-visible {
+    outline: 3px solid var(--action-hover);
+    outline-offset: 3px;
+  }
+
+  :is([data-night], [data-night] *):focus-visible {
+    outline-color: var(--on-action);
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* The turning petals fade out at the edge of their square film. */
+@utility mask-disc {
+  mask: radial-gradient(closest-side, black 95%, transparent);
+}
+
+/* The consent banner is server-rendered (it paints with the page — it is the
+   phone's LCP element). Hidden before paint for a visitor who already chose
+   (`Cookie/consent-flag.ts`) and on the robot form, which has no visitor to
+   ask. Outside any layer and selector list on purpose. */
+html[data-consent] [data-cookie-banner],
+html:has(meta[name="x-robot-view"]) [data-cookie-banner] {
+  display: none;
+}
