@@ -56,6 +56,10 @@ export interface StructuredDataInput {
   logo?: string;
   /** The company's profiles elsewhere — `sameAs`. */
   sameAs?: readonly string[];
+  /** The people who lead it. A role of "Founder" also fills `founder`. */
+  people?: readonly { name: string; role: string }[];
+  /** What it offers: each becomes a `Service` in the offer catalogue. */
+  services?: readonly { title: string; text: string; href: string }[];
   /**
    * The schema.org type: `Organization`, or a `LocalBusiness` subtype
    * (`ProfessionalService`, `Restaurant`, `Dentist`…) for a business with a
@@ -90,6 +94,31 @@ const localFacts = ({
   ...(priceRange ? { priceRange } : {}),
 });
 
+const person = ({ name, role }: { name: string; role: string }): JsonLdNode => ({ "@type": "Person", name, jobTitle: role });
+
+const leadership = (people: NonNullable<StructuredDataInput["people"]>): JsonLdNode => {
+  const founders = people.filter(({ role }) => role === "Founder");
+  return {
+    ...(founders.length > 0 ? { founder: founders.map(person) } : {}),
+    ...(people.length > 0 ? { employee: people.map(person) } : {}),
+  };
+};
+
+const offers = (services: NonNullable<StructuredDataInput["services"]>): JsonLdNode =>
+  services.length === 0
+    ? {}
+    : {
+        knowsAbout: services.map(({ title }) => title),
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Services",
+          itemListElement: services.map(({ title, text, href }) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: title, description: text, url: absoluteUrl(href) },
+          })),
+        },
+      };
+
 /**
  * Organization + WebSite schema for the site root. Emit once, in the root
  * layout. The two nodes are linked by `@id` so crawlers treat them as related.
@@ -101,9 +130,11 @@ export function getSiteStructuredData({
   description = siteConfig.description,
   logo = "/android-icon-192x192.png",
   sameAs = siteConfig.organization.sameAs,
+  people = [],
+  services = [],
   type = "Organization",
 }: StructuredDataInput = {}): JsonLdNode {
-  const { foundingDate, email, telephone, address, areaServed, hasMap } =
+  const { alternateName, foundingDate, email, telephone, address, areaServed, hasMap } =
     siteConfig.organization;
   const local = type !== "Organization";
   return jsonLdGraph(
@@ -112,9 +143,12 @@ export function getSiteStructuredData({
       "@id": ORGANIZATION_ID,
       name,
       ...(legalName && legalName !== name ? { legalName } : {}),
+      ...(alternateName.length > 0 ? { alternateName: [...alternateName] } : {}),
       description,
       url: siteConfig.url,
       logo: absoluteUrl(logo),
+      ...leadership(people),
+      ...offers(services),
       // A LocalBusiness also wants an image; the logo is the honest default.
       ...(type !== "Organization" ? { image: absoluteUrl(logo) } : {}),
       ...(foundingDate ? { foundingDate } : {}),

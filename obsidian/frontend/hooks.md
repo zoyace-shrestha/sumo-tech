@@ -34,6 +34,9 @@ components — don't call them directly unless extending the engine.
 |------|------|------|
 | `useWindowWidth` / `useWindowHeight` / `useWindowSize` | `use-window-size.ts` | SSR-safe window dimensions — all three share **one** debounced (300 ms) `resize` listener via a `useSyncExternalStore` store |
 | `useMotionOff` | `use-motion-off.ts` | `true` under reduced motion **or** on the robot form, correct on the first render. Every looping spring reads it (`loop: !motionOff`) — see [[animation-system]] → Loops |
+| `useGrowOnce` | `use-grow-once.ts` | A 0 → 1 spring that runs the first time its box is seen; rests at 1, so the served page is complete |
+| `useLit` | `use-lit.ts` | True while a mouse or the keyboard is on an element |
+| `useMagnet` | `use-magnet.ts` | An element leans towards the mouse and springs back; `outer` for the element, `inner` for its words. Mouse only, off when `useMotionOff` |
 | `useScrollLock` | `use-scroll-lock.ts` | Locks the page (Lenis + native) while a flag is true — one-screen layouts, menus, modals. See [[smooth-scroll]] |
 | `useAdaptiveGrid` | `use-adaptive-grid.ts` | Scales the root `<html>` font-size up while the viewport exceeds `baseWidth` — powers `<AdaptiveGrid>`, see [[components/common]] |
 

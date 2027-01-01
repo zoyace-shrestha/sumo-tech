@@ -214,7 +214,9 @@ intro gate.
   `LocalBusiness` subtype via `type`) + `WebSite`, from `siteConfig` and
   `siteConfig.organization`, rendered once by the root layout. Point `logo` at
   the brand's real mark once it exists. Overrides (`name`, `legalName`,
-  `description`, `logo`, `sameAs`, `type`) — the CMS passes the SEO global's
+  `description`, `logo`, `sameAs`, `people`, `services`, `type`) — the layout
+  passes the team and services, which become `founder`, `employee` and the offer
+  catalogue; `alternateName` lists "Sumo Tech" and "Sumo Technology". The CMS passes the SEO global's
   Site defaults.
 - **Page graph** — a view renders one `<JsonLd data={jsonLdGraph(…)} />`:
   the breadcrumb (`getBreadcrumbStructuredData(path)`, from the registry) plus

@@ -2,6 +2,8 @@
 import type { HeadlineText } from "@/components/ui/headline";
 import type { PointText } from "@/components/ui/point";
 
+import { TESTIMONIALS } from "./testimonials";
+
 /** What a card shows. */
 export interface ProjectCard {
   slug: string;
@@ -9,6 +11,8 @@ export interface ProjectCard {
   text: string;
   industry: string;
   kinds: readonly string[];
+  /** A prize it won, as a short label. */
+  award?: string;
   /** The picture on the card, with its real size. */
   image: { src: string; width: number; height: number };
 }
@@ -42,6 +46,7 @@ export const PROJECTS: readonly Project[] = [
     text: "A statewide public service, from elections to business filings.",
     industry: "Government",
     kinds: ["Design", "Development"],
+    award: "Gold award",
     image: { src: "/assets/work/mississippi-secretary-of-state.webp", width: 1104, height: 800 },
     url: "https://www.sos.ms.gov/",
     facts: facts("Mississippi Secretary of State", "Design, Development", "Mississippi, USA", "2026"),
@@ -53,6 +58,31 @@ export const PROJECTS: readonly Project[] = [
       { title: "News and careers", text: "Recent announcements, with jobs close by." },
     ],
     ground: "",
+  },
+  {
+    slug: "nebraska-water-energy-environment",
+    name: "Nebraska Water, Energy and Environment",
+    text: "One state website for water, energy, land and air.",
+    industry: "Government",
+    kinds: ["Design", "Development"],
+    award: "Gold award",
+    image: { src: "/assets/work/nebraska-water-energy-environment.webp", width: 1104, height: 800 },
+    url: "https://dwee.nebraska.gov/",
+    facts: [
+      { label: "Client", value: "Nebraska Department of Water, Energy, and Environment" },
+      { label: "What we did", value: "Design, Development" },
+      { label: "Location", value: "Nebraska, USA" },
+      { label: "Award", value: "Gold" },
+    ],
+    audience: "Residents, well owners, builders and businesses who need a permit, a form, a map or the latest water data.",
+    does: "A home page that puts ten subjects in picture tiles, with current notices above them and the water tools below.",
+    feature: { headline: { start: "Ten subjects,", accent: "one look." }, text: "Aid, air, dam safety, drinking water, permits and more each get a picture tile on the home page." },
+    details: [
+      { title: "Water data, close by", text: "Streamflow, rainfall and water use reports sit in one row." },
+      { title: "Six languages", text: "Visitors can read the site in English, French, German, Italian, Spanish or Nepali." },
+    ],
+    phones: { start: "Just as clear", accent: "on a phone." },
+    ground: "bg-(image:--ground-dwee)",
   },
   {
     slug: "youanai",
@@ -132,10 +162,10 @@ export const PROJECTS: readonly Project[] = [
 
 /** Only what a card needs crosses to the browser. */
 export const PROJECT_CARDS: readonly ProjectCard[] = PROJECTS.map(
-  ({ slug, name, text, industry, kinds, image }) => ({ slug, name, text, industry, kinds, image }),
+  ({ slug, name, text, industry, kinds, award, image }) => ({ slug, name, text, industry, kinds, award, image }),
 );
 
-export const ALSO = ["Nebraska Environment and Energy", "Nebraska Agriculture", "Drupal Contribution", "Bhoo.me"] as const;
+export const ALSO = ["Nebraska Agriculture", "Drupal Contribution", "Bhoo.me"] as const;
 
 export const workPage = {
   meta: {
@@ -151,7 +181,6 @@ export const workPage = {
   invite: { headline: { start: "Your project", accent: "could be next." }, lead: "Tell us what you want to change. We’ll show you how we would begin." },
 } as const;
 
-/** PLACEHOLDER: the three quotes, names, roles and photos. */
 export const clientsPage = {
   meta: {
     title: "Clients in government, education and business",
@@ -163,10 +192,8 @@ export const clientsPage = {
   also: "Also",
   quotes: {
     headline: { start: "In", accent: "their words." },
-    items: ["“Add your strongest client quote here. Choose one that says what changed for their team.”", "“Add a short quote about working with your team.”", "“Add a short quote about the result.”"],
-    name: "Client name",
-    role: "Role, company",
-    photoLabel: "Photo",
+    lead: "From leaders who have worked with our CTO, Zoyace Shrestha.",
+    items: TESTIMONIALS,
   },
   invite: { headline: { start: "Ready to", accent: "join them?" }, lead: "Tell us what you are working on." },
 } as const;

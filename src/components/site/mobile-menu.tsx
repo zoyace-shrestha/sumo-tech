@@ -14,6 +14,8 @@ export interface MenuLink {
   href: string;
   /** `page` for the page being shown, `true` for the section it belongs to. */
   current?: "page" | "true";
+  /** The pages under it, in two columns. */
+  links?: readonly { label: string; href: string }[];
 }
 
 export interface MobileMenuProps {
@@ -74,7 +76,7 @@ export const MobileMenu = ({ links, action }: MobileMenuProps) => {
         className="fixed inset-x-0 top-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-menu-surface px-gutter pb-[max(1.75rem,env(safe-area-inset-bottom))] text-menu-foreground lg:hidden"
       >
         <div className="flex min-h-18 items-center justify-between">
-          <Image src="/assets/brand/logo.svg" alt="SumoTech" width={139} height={40} className="h-9 w-auto" />
+          <Image src="/assets/brand/logo-black.svg" alt="SumoTech" width={139} height={40} className="h-9 w-auto" />
           <button type="button" onClick={close} aria-label="Close menu" className={ROUND}>
             <span className={`${BAR} col-start-1 row-start-1 rotate-45`} />
             <span className={`${BAR} col-start-1 row-start-1 -rotate-45`} />
@@ -87,6 +89,15 @@ export const MobileMenu = ({ links, action }: MobileMenuProps) => {
                 <SiteLink href={links[i].href} aria-current={links[i].current} onClick={() => go(links[i].href)} className="block border-b border-menu-line py-3.5 font-heading text-subtitle leading-tight tracking-tight aria-[current]:text-accent">
                   {links[i].label}
                 </SiteLink>
+                {links[i].links && (
+                  <ul className="grid grid-cols-2 gap-x-5 border-b border-menu-line py-2.5">
+                    {links[i].links.map(({ label, href }) => (
+                      <li key={href}>
+                        <SiteLink href={href} onClick={() => go(href)} className="flex min-h-11 items-center leading-snug">{label}</SiteLink>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </animated.li>
             ))}
           </ul>

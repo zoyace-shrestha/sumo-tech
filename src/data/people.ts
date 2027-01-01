@@ -1,5 +1,4 @@
-/** PLACEHOLDER: the five names, roles and photos. */
-const member = (n: number) => ({ name: "Add name", role: "Add role", photo: `/assets/team/person-${n}.webp` });
+import { TEAM } from "./team";
 
 export const peoplePage = {
   meta: {
@@ -9,7 +8,7 @@ export const peoplePage = {
   headline: { start: "Senior people.", accent: "No handoffs." },
   lead: "The person you meet is the person who does the work.",
   listTitle: "The team",
-  members: [1, 2, 3, 4, 5].map(member),
+  members: TEAM,
   you: { name: "You, maybe", label: "Work with us", href: "#work-with-us" },
   together: {
     headline: { start: "How we", accent: "work together." },

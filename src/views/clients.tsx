@@ -8,6 +8,7 @@ import { Headline } from "@/components/ui/headline";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { SiteLink } from "@/components/ui/site-link";
+import { Testimonials } from "@/components/ui/testimonials";
 import { ALSO, clientsPage, PROJECT_CARDS } from "@/data/projects";
 import { generateMetadata } from "@/utils/seo/generate-page-metadata";
 
@@ -45,20 +46,8 @@ const List = () => (
 const Quotes = () => (
   <Section labelledBy="quotes-title" className="bg-surface-haze py-20 md:py-24 lg:py-30">
     <Headline id="quotes-title" text={quotes.headline} />
-    <div className="mt-9 grid gap-4 md:mt-12 md:gap-6 lg:grid-cols-[1.4fr_1fr]">
-      {quotes.items.map((text, i) => (
-        <Reveal key={text} tag="article" order={i} className={`flex flex-col justify-between gap-7 rounded-box-lg p-6 md:p-10 ${i ? "bg-background" : "bg-action text-on-action lg:row-span-2"}`}>
-          <blockquote className={`text-pretty font-heading leading-snug ${i ? "text-quote text-foreground" : "text-title"}`}>{text}</blockquote>
-          <div className="flex items-center gap-4">
-            <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full bg-surface-mist text-xs text-soft">{quotes.photoLabel}</span>
-            <p>
-              <span className={`block font-medium ${i ? "text-foreground" : ""}`}>{quotes.name}</span>
-              {quotes.role}
-            </p>
-          </div>
-        </Reveal>
-      ))}
-    </div>
+    <p className="mt-3 text-lead">{quotes.lead}</p>
+    <Testimonials items={quotes.items} />
   </Section>
 );
 

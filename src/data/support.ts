@@ -7,7 +7,8 @@ export const FAQ_GROUPS: readonly { id: string; title: string; items: readonly F
     id: "getting-started",
     title: "Getting started",
     items: [
-      { question: "What does Sumo Technology do?", answer: "Sumo is a design and engineering partner. We work with ambitious teams to define, design and build digital products, then stay involved to measure, iterate and scale what works. One team across strategy, interface and infrastructure." },
+      { question: "What does SumoTech do?", answer: "SumoTech is a software design and development agency. We design and build websites, web platforms, custom software and AI tools, then stay involved to measure and improve them. We can also add designers and engineers to your own team." },
+      { question: "Where is SumoTech based?", answer: "In Kathmandu, Nepal. We work in English with clients in Nepal and the United States, and our working day hands over to yours." },
       { question: "How do engagements usually start?", answer: "With a conversation about the outcome you need. From there we run a short discovery to agree scope, priorities and what to release first." },
     ],
   },

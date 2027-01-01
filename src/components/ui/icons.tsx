@@ -18,6 +18,10 @@ const Icon = ({ d, className = "size-4" }: IconProps & { d: string }) => (
   </svg>
 );
 
+export const ChevronDown = (props: IconProps) => (
+  <Icon d="M3 5.75l5 5 5-5" {...props} />
+);
+
 export const ArrowRight = (props: IconProps) => (
   <Icon d="M2.5 8h11M9 3.5L13.5 8 9 12.5" {...props} />
 );

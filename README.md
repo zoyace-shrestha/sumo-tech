@@ -49,11 +49,10 @@ Then open <http://localhost:3000>. The page updates as you save a file.
 
 These are stand-ins and are visible on the page:
 
-- [ ] The four numbers (`00+`, `00%`)
-- [ ] The client quotes, names, roles and photos (home and Clients)
-- [ ] The five team photos, names and roles
+- [ ] Confirm the four numbers (`numbers` in `src/data/home.ts`) and the full name of the gold awards
+- [ ] Ask Brian Harris and Bob Crisler whether their words may be used (`src/data/testimonials.ts`)
+- [ ] Original (larger) photos of Rajendra and Sarmila, if there are any
 - [ ] Terms: responsibility and governing law are empty, and a lawyer should read the page
-- [ ] About: why you started, the founder's name and photo
 - [ ] Six articles are titles marked "Coming soon"
 
 These were written from the approved page text. Please confirm they are true:

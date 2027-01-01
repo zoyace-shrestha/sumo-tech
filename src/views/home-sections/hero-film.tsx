@@ -146,7 +146,7 @@ export const HeroFilm = () => {
       <button
         type="button"
         onClick={() => (looping ? setStopped(!stopped) : finish(true))}
-        className={`${stage === "still" ? "hidden intro:block" : ""} absolute bottom-4 right-4 z-10 min-h-11 rounded-full bg-background/85 px-5 text-small font-medium text-foreground transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-background md:bottom-auto md:right-6 md:top-(--film-button-top)`}
+        className={`${stage === "still" ? "hidden intro:block" : ""} absolute bottom-4 right-4 z-10 min-h-11 rounded-full bg-background/85 inset-ring inset-ring-line px-5 text-small font-medium text-foreground transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-background md:bottom-auto md:right-6 md:top-(--film-button-top)`}
       >
         {!looping ? "Skip intro" : stopped ? "Play film" : "Pause film"}
       </button>

@@ -1,11 +1,11 @@
-import Image from "next/image";
-
 import { ButtonLink } from "@/components/ui/button-link";
-import { SiteLink } from "@/components/ui/site-link";
 import { NAV_LINKS, START_PROJECT } from "@/data/navigation";
+import { SERVICES } from "@/data/services";
 import { findRoute, type RoutePath } from "@/lib/routes";
 
-import { MobileMenu, type MenuLink } from "./mobile-menu";
+import { HeaderBar, type NavItem } from "./header-bar";
+import { HeaderLogo } from "./header-logo";
+import { MobileMenu } from "./mobile-menu";
 
 export interface HeaderProps {
   /**
@@ -15,35 +15,33 @@ export interface HeaderProps {
   current?: RoutePath | null;
 }
 
-const menuFor = (current?: RoutePath | null): MenuLink[] => {
+const WITH_MENU: readonly string[] = ["/services", "/work"];
+
+const itemsFor = (current?: RoutePath | null): NavItem[] => {
   const parent = current && findRoute(current)?.parent;
   return NAV_LINKS.map(({ label, href }) => ({
     label,
     href,
     current: href === current ? "page" : href === parent ? "true" : undefined,
+    menu: WITH_MENU.includes(href),
   }));
 };
 
+const SERVICE_LINKS = SERVICES.map(({ title, href }) => ({ label: title, href }));
+
 export const Header = ({ current }: HeaderProps) => {
-  const links = menuFor(current);
+  const items = itemsFor(current);
   return (
-  <header className="relative z-20 flex min-h-18 items-center justify-between gap-6 px-gutter lg:min-h-22">
-    <SiteLink href={current === undefined ? "#top" : "/"} aria-label="SumoTech, home" className="shrink-0">
-      <Image src="/assets/brand/logo.svg" alt="" width={139} height={40} loading="eager" className="h-9 w-auto lg:h-10.5" />
-    </SiteLink>
-    <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
-      <ul className="flex gap-9">
-        {links.map(({ label, href, current: mark }) => (
-          <li key={href}>
-            <SiteLink href={href} aria-current={mark} className="block border-b border-transparent py-2 text-small text-foreground transition-colors duration-[var(--duration-fast)] ease-entrance hover:border-current aria-[current]:font-medium aria-[current]:text-accent-deep">
-              {label}
-            </SiteLink>
-          </li>
-        ))}
-      </ul>
-      <ButtonLink href={START_PROJECT.href} small>{START_PROJECT.label}</ButtonLink>
-    </nav>
-    <MobileMenu links={links} action={START_PROJECT} />
-  </header>
+    <HeaderBar
+      items={items}
+      logo={<HeaderLogo href={current === undefined ? "#top" : "/"} />}
+      action={<ButtonLink href={START_PROJECT.href} small>{START_PROJECT.label}</ButtonLink>}
+      phone={
+        <MobileMenu
+          links={items.map(({ label, href, current: mark }) => ({ label, href, current: mark, links: href === "/services" ? SERVICE_LINKS : undefined }))}
+          action={START_PROJECT}
+        />
+      }
+    />
   );
 };

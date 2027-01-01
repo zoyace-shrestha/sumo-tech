@@ -6,8 +6,7 @@ import { aboutMeta, fit } from "@/data/about";
 import { generateMetadata } from "@/utils/seo/generate-page-metadata";
 
 import { AboutHero } from "./about-sections/about-hero";
-import { People } from "./about-sections/people";
-import { Story } from "./about-sections/story";
+import { Founders } from "./about-sections/founders";
 import { Values } from "./about-sections/values";
 import { Numbers } from "./home-sections/numbers";
 
@@ -18,10 +17,9 @@ export const aboutMetadata: Metadata = generateMetadata({ ...aboutMeta, url: PAT
 export const AboutView = ({ robot }: ViewProps) => (
   <PageShell path={PATH} robot={robot}>
     <AboutHero />
-    <Story />
+    <Founders />
     <Values />
     <Numbers />
-    <People />
     <Invite {...fit} />
   </PageShell>
 );

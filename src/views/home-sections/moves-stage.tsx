@@ -15,6 +15,7 @@ import { MovesSteps } from "./moves-steps";
 
 const FILM: readonly FilmSource[] = [
   { src: "/assets/moves/moves-phone.mp4", media: "(max-width: 767px)" },
+  { src: "/assets/moves/moves-desktop-large.mp4", media: "(min-width: 768px) and (min-resolution: 1.5dppx)" },
   { src: "/assets/moves/moves-desktop.mp4" },
 ];
 /** The film lights eight petals for four seconds each; every move owns two. */
@@ -63,7 +64,7 @@ export const MovesStage = ({ title, items }: MovesStageProps) => {
 
   return (
     <div ref={box} style={{ "--petal": `var(--petal-${petal + 1})` } as CSSProperties} className="relative h-265 md:h-(--moves-height)">
-      <div className="absolute left-20 top-80 size-150 md:left-[46%] md:top-1/2 md:size-210 md:-translate-y-1/2 lg:left-[calc(50%+9.375rem)] lg:size-265">
+      <div className="absolute left-13.5 top-73.5 size-163 md:left-[calc(46%-2.25rem)] md:top-1/2 md:size-228 md:-translate-y-1/2 lg:left-[calc(50%+6.5rem)] lg:size-288">
         <Film
           ref={film}
           sources={FILM}

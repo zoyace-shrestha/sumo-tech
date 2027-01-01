@@ -7,7 +7,7 @@ import { HeroFilm } from "./hero-film";
 import { HeroPicture } from "./hero-picture";
 
 export const Hero = () => (
-  <div id="top" className="relative isolate min-h-(--hero-height) overflow-clip bg-(image:--ground-sky)">
+  <div id="top" className="relative isolate has-[[data-menu-open]]:z-30 min-h-(--hero-height) overflow-clip bg-(image:--ground-sky)">
     <HeroPicture />
     <HeroFilm />
     <Rise from={-36} className="relative z-20"><Header /></Rise>

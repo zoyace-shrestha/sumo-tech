@@ -21,15 +21,15 @@ export const ourPeopleMetadata: Metadata = generateMetadata({ ...meta, url: PATH
 const Members = () => (
   <Section labelledBy="members-title" className="pb-20 text-center md:pb-24 lg:pb-30">
     <h2 id="members-title" className="sr-only">{listTitle}</h2>
-    <ul className="grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3 md:gap-x-8 md:gap-y-14">
+    <ul className="grid grid-cols-2 gap-x-5 gap-y-9 md:gap-x-8 md:gap-y-14 lg:grid-cols-4">
       {members.map(({ name, role, photo }, i) => (
-        <Reveal key={photo} tag="li" order={i % 3}>
-          <Image src={photo} alt="" width={392} height={392} sizes="(max-width: 767px) 44vw, 392px" className={`${ROUND} object-cover`} />
+        <Reveal key={photo} tag="li" order={i}>
+          <Image src={photo} alt="" width={392} height={392} sizes="(max-width: 1023px) 44vw, 290px" className={`${ROUND} object-cover`} />
           <h3 className="mt-5 text-item font-medium leading-snug text-foreground">{name}</h3>
           <p>{role}</p>
         </Reveal>
       ))}
-      <Reveal tag="li" order={2}>
+      <Reveal tag="li" order={3}>
         <div className={`${ROUND} grid place-items-center bg-(image:--ground-post-1)`}>
           <Image src="/assets/brand/mark.svg" alt="" width={88} height={88} className="w-1/4" />
         </div>

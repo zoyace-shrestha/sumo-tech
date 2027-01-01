@@ -1,3 +1,5 @@
+import { TEAM } from "./team";
+
 export const outsourcing = {
   meta: {
     title: "Outsource design and engineering to Nepal",
@@ -7,7 +9,7 @@ export const outsourcing = {
   lead: "Designers and engineers in Nepal who work as part of your team, in your tools and on your schedule.",
   primary: { label: "Build your team", href: "/contact" },
   secondary: { label: "Meet our people", href: "/our-people" },
-  photos: ["/assets/team/person-1.webp", "/assets/team/person-3.webp", "/assets/team/person-4.webp"],
+  photos: TEAM.map(({ photo }) => photo),
   ways: {
     headline: { start: "Three ways", accent: "to work together." },
     items: [

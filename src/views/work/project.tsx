@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { NextBand } from "@/components/site/next-band";
 import { PageShell, type ViewProps } from "@/components/site/page-shell";
 import { SkyTop } from "@/components/site/page-top";
+import { AwardTag } from "@/components/ui/award-tag";
 import { Tag } from "@/components/ui/tag";
 import { TextLink } from "@/components/ui/text-link";
 import { PROJECTS, workPage, type Project } from "@/data/projects";
@@ -53,13 +54,14 @@ const Brief = ({ project }: { project: Project }) => {
 
 export const ProjectView = ({ slug, robot }: ViewProps & { slug: string }) => {
   const { project, next } = find(slug);
-  const { name, text, industry, kinds, url, facts } = project;
+  const { name, text, industry, kinds, award, url, facts } = project;
   return (
     <PageShell path={pathOf(slug)} robot={robot}>
       <SkyTop current={pathOf(slug)}>
         <section aria-label="Introduction" className="px-gutter pt-6 md:pt-10">
           <TextLink href="/work" kind="back">{workPage.back}</TextLink>
           <ul className="mt-4 flex flex-wrap gap-2">
+            {award && <li><AwardTag>{award}</AwardTag></li>}
             {[industry, ...kinds].map((tag) => <li key={tag}><Tag>{tag}</Tag></li>)}
           </ul>
           <h1 className="mt-4 text-pretty font-heading text-display leading-[1.18] tracking-tight text-foreground">{name}</h1>

@@ -79,7 +79,8 @@ break films in Safari.
 - **Films are plain `<video>`** with `<source media>`, a still underneath, and
   play only on screen. No film for reduced motion, data saver, 2G/3G or robots.
 - **The contact form fails loudly.** No `CONTACT_ENDPOINT` in production → 503.
-- **Fonts are self-hosted** from `src/app/fonts/`.
+- **Fonts are self-hosted.** Since 2026-12-31: Outfit through `next/font/google`,
+  which fetches it at build time and serves it from our domain.
 
 **Why.** The design is a finished, light, fluid page; the parts left out would
 add weight or a banner without a purpose. A lost enquiry is worse than an error.

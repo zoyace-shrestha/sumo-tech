@@ -6,7 +6,7 @@ import { HeroPicture } from "../home-sections/hero-picture";
 
 /** The page's top, at rest: the same crystal still as the home page, no film. */
 export const AboutHero = () => (
-  <div id="top" className="relative isolate min-h-(--page-top-height) overflow-clip bg-(image:--ground-sky)">
+  <div id="top" className="relative isolate has-[[data-menu-open]]:z-30 min-h-(--page-top-height) overflow-clip bg-(image:--ground-sky)">
     <HeroPicture />
     <Header current="/about" />
     <section aria-label="Introduction" className="relative px-gutter pt-10 md:pt-[clamp(2.5rem,6vw,5.5rem)]">

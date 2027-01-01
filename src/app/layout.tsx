@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Outfit } from "next/font/google";
 
 import {
   generateMetadata,
@@ -7,29 +7,19 @@ import {
 } from "@/utils/seo/generate-page-metadata";
 import { getSiteStructuredData } from "@/utils/seo/structured-data";
 
+import { SERVICES } from "@/data/services";
+import { TEAM } from "@/data/team";
 import { JsonLd } from "@/components/common/json-ld";
 import { originSyncScript } from "@/components/common/origin-sync";
 import { ReducedMotion } from "@/components/common/reduced-motion";
+import { PageTurn } from "@/components/site/page-turn";
 import { ScrollLayout } from "@/layouts/scroll-layout";
 import { siteConfig } from "@/lib/site";
 
 import "@/app/globals.css";
 
-const inter = localFont({
-  src: "./fonts/inter.woff2",
-  weight: "400 600",
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const lato = localFont({
-  src: [
-    { path: "./fonts/lato.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/lato-bold-italic.woff2", weight: "700", style: "italic" },
-  ],
-  variable: "--font-lato",
-  display: "swap",
-});
+// The brand guideline's typeface. Fetched at build time, then served from our own domain.
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
 
 export const metadata: Metadata = generateMetadata();
 export const viewport: Viewport = generateViewport();
@@ -57,7 +47,7 @@ export default function RootLayout({
   return (
     // `data-intro` is set on <html> by INTRO_SCRIPT (home view) before hydration.
     <html lang={siteConfig.locale.split("_")[0]} suppressHydrationWarning>
-      <body className={`${inter.variable} ${lato.variable}`}>
+      <body className={outfit.variable}>
         {/* Without JavaScript nothing would ever reveal the content. */}
         <noscript>
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
@@ -66,11 +56,12 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{ __html: originSyncScript(siteConfig.url) }}
         />
-        <JsonLd data={getSiteStructuredData()} />
+        <JsonLd data={getSiteStructuredData({ people: TEAM, services: SERVICES })} />
         <ScrollLayout>
           <ReducedMotion />
           {children}
         </ScrollLayout>
+        <PageTurn />
       </body>
     </html>
   );

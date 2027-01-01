@@ -3,8 +3,11 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
+import { ButtonHem } from "@/components/ui/button-hem";
 import { ArrowUpRight } from "@/components/ui/icons";
+import { useLit } from "@/hooks/use-lit";
 import { ApiClientError, apiFetch } from "@/lib/api-client";
+import { turnTo } from "@/lib/page-turn";
 import { BRIEF_LIMITS, type BriefKind } from "@/lib/brief";
 
 const FIELD =
@@ -28,6 +31,7 @@ export const ContactForm = ({ kinds, long = false }: ContactFormProps) => {
   const router = useRouter();
   const [sending, setSending] = useState(false);
   const [problem, setProblem] = useState("");
+  const { lit, bind } = useLit();
 
   const send = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -36,7 +40,7 @@ export const ContactForm = ({ kinds, long = false }: ContactFormProps) => {
     setProblem("");
     try {
       await apiFetch("/api/contact", { method: "POST", body });
-      router.push("/message-sent");
+      if (!turnTo("/message-sent")) router.push("/message-sent");
     } catch (error) {
       setProblem(messageFor(error));
       setSending(false);
@@ -79,7 +83,8 @@ export const ContactForm = ({ kinds, long = false }: ContactFormProps) => {
           </label>
         ))}
       </fieldset>
-      <button type="submit" disabled={sending} className="inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-full bg-action px-6.5 text-base text-on-action shadow-action transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-action-hover disabled:cursor-progress disabled:opacity-60 md:w-auto">
+      <button type="submit" disabled={sending} {...bind} className="relative isolate inline-flex min-h-13 w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-action px-6.5 text-base text-on-action shadow-action disabled:cursor-progress disabled:opacity-60 md:w-auto">
+        <ButtonHem lit={lit} className="text-panel-line" />
         {sending ? "Sending" : "Send my brief"}
         <ArrowUpRight />
       </button>

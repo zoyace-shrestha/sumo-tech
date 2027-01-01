@@ -1,25 +1,21 @@
-/**
- * Every word on the About page. PLACEHOLDER marks what still needs the real
- * thing; the list is repeated in README.md → "Before you launch".
- */
+/** Every word on the About page. */
 export const aboutMeta = {
   title: "About our software studio in Kathmandu",
   description:
-    "SumoTech is a design and engineering partner based in Kathmandu, Nepal. Read why we started, what we care about and who you will work with.",
+    "SumoTech is a design and engineering partner based in Kathmandu, Nepal. Read what we care about, how we work and what we have built so far.",
 } as const;
 
 export const aboutHero = {
   headline: { start: "Good business runs on", accent: "better systems." },
-  lead: "Sumo is a design and engineering partner. We work with ambitious teams to define, design and build digital products, then stay involved to measure, iterate and scale what works.",
+  lead: "SumoTech is a software design and development agency in Kathmandu, Nepal. We work with ambitious teams to define, design and build digital products, then stay involved to measure, iterate and scale what works.",
 } as const;
 
-/** PLACEHOLDER: the story, the founder's name and the photo. */
-export const story = {
-  headline: { start: "Why we", accent: "started." },
-  text: "Add two or three sentences about why you started SumoTech. What did you see going wrong for businesses, and what did you want to do about it?",
-  name: "Add founder name",
-  role: "Founder",
-  photo: "/assets/team/person-2.webp",
+/** Rajendra and Sarmila, the whole picture. */
+export const founders = {
+  src: "/assets/team/rajendra-and-sarmila.webp",
+  alt: "Rajendra Shrestha, CEO, and Sarmila Joshi Shrestha, Founder of SumoTech, by the sea",
+  width: 886,
+  height: 1181,
 } as const;
 
 export const values = {
@@ -30,12 +26,6 @@ export const values = {
     { title: "Nothing kept from you", text: "You can see the board, the files and the decisions at any time." },
     { title: "Leave it running", text: "A project is finished when your team can run it without us." },
   ],
-} as const;
-
-/** PLACEHOLDER: the photos (`TEAM_PHOTOS` in home.ts) are stand-ins. */
-export const people = {
-  headline: { start: "The people", accent: "you’ll work with." },
-  link: { label: "Meet the team", href: "/our-people" },
 } as const;
 
 export const fit = {

@@ -52,13 +52,14 @@ export const siteConfig = {
    * The home page's `<title>`: the brand + what it is, ≤ 60 characters
    * ("Acme — Industrial design studio"). Sub-pages use `%s · <name>`.
    */
-  title: "SumoTech — Software design and development studio",
+  title: "SumoTech — Software design and development agency",
   /** 120–160 characters, from the site's own copy (the hero's lead line). */
   description:
-    "Product design, engineering and embedded teams for companies that need to ship, not stall. One partner from the first sketch to the live system.",
+    "SumoTech is a software design and development agency in Kathmandu, Nepal. We build websites, web platforms, custom software and AI tools for teams worldwide.",
   /** 5–8 phrases from the copy. */
   keywords: [
-    "software design and development",
+    "software design and development agency",
+    "government website design",
     "product design",
     "web platforms",
     "custom software",
@@ -102,6 +103,8 @@ export const siteConfig = {
    * nothing, a wrong one contradicts the rest of the web.
    */
   organization: {
+    /** Other ways people write the name, so search engines join them up. */
+    alternateName: ["Sumo Tech", "Sumo Technology"] as readonly string[],
     /** Year founded, `YYYY` (or `YYYY-MM-DD`). */
     foundingDate: undefined as string | undefined,
     /** Public contact address. */

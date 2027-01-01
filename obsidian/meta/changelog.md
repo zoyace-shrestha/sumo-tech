@@ -18,6 +18,56 @@ For *why* the conventions are what they are, see [[decisions-log]].
 
 ## 2026-12-31
 
+**Home page reordered.** "Business as usual", "Why Nepal" and "The numbers" left it; "Industries we
+know well" and "Why teams choose SumoTech" are new, and work comes straight after services.
+The team section left the home page too. Testimonials: white cards with a large blue quote mark.
+About shows one whole photo of Rajendra and Sarmila instead of the story and portrait row. See [[components/home-sections]].
+
+**SEO.** Title, description and FAQ say what and where SumoTech is, under one name; the structured
+data lists people, services and other spellings of the name. See [[seo-metadata]].
+
+**Nebraska Water, Energy and Environment** added as a project (`/work/nebraska-water-energy-environment`).
+
+**Gold award labels** carry a small medal, and show on the project pages too (`AwardTag`).
+
+**Button hover** is quiet: the colour stays and a thin circuit border slides up (`ButtonHem`).
+
+**Team.** Rajendra Shrestha (CEO), Sarmila Joshi Shrestha (Founder) and Zoyace Shrestha (CTO)
+replace the stand-in photos everywhere.
+Testimonial cards show the writer's photo and a small grey company logo.
+
+**Why Nepal, numbers, testimonials.** A day that moves from Kathmandu to
+New York; counted numbers with pictures replace `00+`; real quotes from Brian Harris and Bob
+Crisler, kept in their own words; gold awards shown; Dogwood added to the logos. See [[components/home-sections]].
+
+**Mega menu** keeps one height for every item.
+
+**Home page motion.** Services: the section stands still while scrolling picks a service
+and its dots flow into the next drawing. The clients' logos run in a marquee that stops
+under the mouse and fills with colour. Work: sliding filter line, gliding cards, a closer
+picture on hover. See [[components/home-sections]].
+
+**Header logo:** only the mark moves on hover; the name stays black.
+
+**Hero and Four moves films redrawn.** The hero's logo is a third smaller, so it fits
+the first screen, whole on phones too; `--hero-height` is now 60vw. The Four moves
+film keeps its glass picture (a 3D version was tried and turned down), drawn again from
+the original at up to 2160 px with a softer glow.
+
+**Blue #455ce9** for buttons, and for the circuit lines of the mega menu and the
+page transition, which both lie on the footer's black (#1c1d20).
+
+**Brand guideline applied.** Font Outfit replaces Inter and Lato; the header logo
+opens on hover; a page transition (`Curtain`) with the guideline's circuit pattern,
+which also fills the Services mega menu. See [[components/home-sections]].
+
+**Header: mega menu, black logo, new hovers.** Services and Work open a panel
+([[components/home-sections]] → Mega menu). Buttons lean to the mouse and fill
+with colour (`useMagnet`, `useFill`); menu items lean and show a dot.
+
+- Own browser scripts must set a normal user agent: `HeadlessChrome` is on the
+  bot list, so they get the robot form, where motion is off.
+
 **All pages.** Services, outsourcing, work, clients, our people, insights, FAQ,
 contact, message sent, terms and the 404, from the approved blue-top designs.
 Catalog: [[components/home-sections]]; decisions: ADR-0033 in [[decisions-log]].

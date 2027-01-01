@@ -46,6 +46,21 @@
   --raw-color-cream-100: #fff1db;
   --raw-color-cream-900: #5a3b0c;
 
+  /* The brand guideline's palette. */
+  --raw-color-brand-orange: #ff8300;
+  --raw-color-brand-ink: #05121b;
+  --raw-color-brand-yellow: #f3c243;
+  --raw-color-brand-crimson: #d1317b;
+  --raw-color-brand-pink: #d76597;
+  --raw-color-brand-violet: #7347b7;
+  --raw-color-brand-sky: #4492d6;
+  --raw-color-brand-blue: #3356c9;
+  --raw-color-brand-lime: #abcd43;
+  --raw-color-black: #000000;
+
+  /* Nepal: temple brick. */
+  --raw-color-brick: #b4533c;
+
   /* The eight glass petals, in the order the "four moves" film lights them. */
   --raw-color-petal-1: #7f9bff;
   --raw-color-petal-2: #b79aff;
@@ -65,6 +80,7 @@
   --raw-gradient-panel: linear-gradient(150deg, #455ce9, #2f4bdb);
   /* The client projects' own colours, behind their phones. */
   --raw-gradient-youanai: linear-gradient(150deg, #3f78e0, #142e6b);
+  --raw-gradient-dwee: linear-gradient(150deg, #b9722a, #552a0e);
   --raw-gradient-nrgc: linear-gradient(150deg, #1e7f92, #093e4c);
   --raw-gradient-nebraska-today: linear-gradient(150deg, #c8252e, #5f0d13);
   --raw-gradient-sumo-world: linear-gradient(150deg, #ff9b2f, #ff8402);
@@ -73,7 +89,7 @@
   --raw-gradient-post-2: linear-gradient(140deg, #d9dde5, #c6cbd5);
   --raw-gradient-post-3: linear-gradient(140deg, #e6e0f5, #c6cdf6);
 
-  --raw-shadow-action: 0 10px 24px rgb(47 75 219 / 0.28);
+  --raw-shadow-action: 0 10px 24px rgb(69 92 233 / 0.28);
   --raw-shadow-panel: 0 24px 60px rgb(47 75 219 / 0.3);
   --raw-shadow-paper: 0 14px 34px rgb(28 29 32 / 0.13);
   --raw-shadow-quote: 0 20px 50px rgb(28 29 32 / 0.08);
@@ -98,13 +114,15 @@
   /* Side padding that also centres the 1240px column. */
   --raw-space-gutter-phone: 1.25rem;
   --raw-space-gutter: max(clamp(1.25rem, 6.944vw, 6.25rem), calc(50% - 38.75rem));
-  /* The hero keeps the shape of its film: 1920x1360, and 1320x2762 upright. */
-  --raw-size-hero: max(100svh, 70.8333vw);
+  /* The film sits at the bottom and loses only sky; upright it keeps its 1320x2762 shape. */
+  --raw-size-hero: max(100svh, 60vw);
   --raw-size-hero-upright: max(100svh, 209.23vw);
   /* An inner page's top: the same picture, cropped above the crystal. */
   --raw-size-page-top: clamp(38rem, 68vw, 76rem);
   --raw-size-page-top-upright: max(43rem, 125vw);
   --raw-size-moves: clamp(45rem, 62.5vw, 56.25rem);
+  /* One screen, and two fifths of a screen of scrolling for each of the five services. */
+  --raw-size-services: 300svh;
   --raw-size-film-button: min(calc(100svh - 4.25rem), calc(100% - 4.25rem));
 
   --raw-duration-fast: 180ms;
@@ -118,6 +136,24 @@
 :root {
   color-scheme: light;
 
+  --brand-orange: var(--raw-color-brand-orange);
+  --brand-ink: var(--raw-color-brand-ink);
+  --brand-yellow: var(--raw-color-brand-yellow);
+  --brand-crimson: var(--raw-color-brand-crimson);
+  --brand-pink: var(--raw-color-brand-pink);
+  --brand-violet: var(--raw-color-brand-violet);
+  --brand-sky: var(--raw-color-brand-sky);
+  --brand-blue: var(--raw-color-brand-blue);
+  --brand-lime: var(--raw-color-brand-lime);
+  /* The header logo at rest, and the page transition. */
+  --logo: var(--raw-color-black);
+  --curtain: var(--raw-color-ink-900);
+  --curtain-line: var(--raw-color-blue-600);
+  /* The mega menu: its sheet, and the quick links under it. */
+  --mega: var(--raw-color-ink-900);
+  --mega-line: var(--raw-color-blue-600);
+  --mega-band: var(--raw-color-blue-600);
+  --brick: var(--raw-color-brick);
   --background: var(--raw-color-white);
   --foreground: var(--raw-color-ink-900);
   --muted: var(--raw-color-ink-500);
@@ -126,10 +162,9 @@
   --line: var(--raw-color-mist-400);
   --line-strong: var(--raw-color-ink-400);
   --line-chip: var(--raw-color-mist-500);
-  --action: var(--raw-color-blue-700);
+  --action: var(--raw-color-blue-600);
   --action-hover: var(--raw-color-blue-800);
   --on-action: var(--raw-color-white);
-  --action-white-hover: var(--raw-color-mist-300);
   --accent: var(--raw-color-blue-700);
   /* Blue text on the sky ground, where the accent is too pale to read. */
   --accent-deep: var(--raw-color-blue-800);
@@ -176,6 +211,7 @@
   --ground-art: var(--raw-gradient-art);
   --ground-panel: var(--raw-gradient-panel);
   --ground-youanai: var(--raw-gradient-youanai);
+  --ground-dwee: var(--raw-gradient-dwee);
   --ground-nrgc: var(--raw-gradient-nrgc);
   --ground-nebraska-today: var(--raw-gradient-nebraska-today);
   --ground-sumo-world: var(--raw-gradient-sumo-world);
@@ -208,6 +244,7 @@
   --hero-height: var(--raw-size-hero);
   --page-top-height: var(--raw-size-page-top);
   --moves-height: var(--raw-size-moves);
+  --services-height: var(--raw-size-services);
   --film-button-top: var(--raw-size-film-button);
 
   --duration-fast: var(--raw-duration-fast);
@@ -251,7 +288,6 @@
   --color-action: var(--action);
   --color-action-hover: var(--action-hover);
   --color-on-action: var(--on-action);
-  --color-action-white-hover: var(--action-white-hover);
   --color-accent: var(--accent);
   --color-accent-deep: var(--accent-deep);
   --color-danger: var(--danger);
@@ -305,8 +341,24 @@
   --text-lead: var(--type-lead);
   --text-small: var(--type-small);
   --spacing-gutter: var(--gutter);
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-lato);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-crimson: var(--brand-crimson);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-lime: var(--brand-lime);
+  --color-brick: var(--brick);
+  --color-logo: var(--logo);
+  --color-curtain: var(--curtain);
+  --color-curtain-line: var(--curtain-line);
+  --color-mega: var(--mega);
+  --color-mega-line: var(--mega-line);
+  --color-mega-band: var(--mega-band);
+  --font-sans: var(--font-outfit);
+  --font-heading: var(--font-outfit);
 
   /* Leading floor for clipped TextEngine reveals — see
      obsidian/frontend/text-engine.md → "Alignment & line-height". */
@@ -317,13 +369,15 @@
 
 /* While the opening film owns the first screen (set before paint, home-sections/intro.ts). */
 @custom-variant intro (html[data-intro] &);
+/* A window that can hold the whole services section still (home-sections/service-picker.tsx). */
+@custom-variant pinned (@media (min-width: 64rem) and (min-height: 44rem));
 @custom-variant upright (@media (max-aspect-ratio: 2999/4000));
 
 @layer base {
   body {
     background: var(--background);
     color: var(--muted);
-    font-family: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-outfit), system-ui, sans-serif;
     line-height: 1.625;
     -webkit-font-smoothing: antialiased;
     font-synthesis: none;
@@ -353,6 +407,12 @@
 }
 
 /* The turning petals fade out at the edge of their square film. */
+/* The circuit pattern fades towards its right end, as in the brand guideline;
+   the short fade on the left hides lines cut by a narrow box. */
+@utility mask-circuit {
+  mask: linear-gradient(90deg, transparent, black 10%, black 45%, transparent);
+}
+
 /* A picture that melts into the card behind it: from above on phones, from the
    left beside text. */
 @utility mask-invite {
@@ -360,6 +420,11 @@
   @variant md {
     mask: linear-gradient(90deg, transparent, black 55%);
   }
+}
+
+/* Names that run in from one side and out at the other. */
+@utility mask-sides {
+  mask: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
 }
 
 @utility mask-disc {

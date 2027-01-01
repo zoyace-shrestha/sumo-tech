@@ -2,18 +2,16 @@ import { RobotProvider, RobotView } from "@/components/common/robot-view";
 import { Footer } from "@/components/site/footer";
 
 import { Contact } from "./home-sections/contact";
-import { Difference } from "./home-sections/difference";
 import { Faq } from "./home-sections/faq";
 import { Hero } from "./home-sections/hero";
+import { Industries } from "./home-sections/industries";
 import { Insights } from "./home-sections/insights";
 import { INTRO_SCRIPT } from "./home-sections/intro-script";
 import { Moves } from "./home-sections/moves";
-import { Nepal } from "./home-sections/nepal";
-import { Numbers } from "./home-sections/numbers";
 import { Pledge } from "./home-sections/pledge";
 import { Quote } from "./home-sections/quote";
 import { Services } from "./home-sections/services";
-import { Team } from "./home-sections/team";
+import { Why } from "./home-sections/why";
 import { Work } from "./home-sections/work";
 
 /**
@@ -32,13 +30,11 @@ export const HomeView = ({ robot = false }: { robot?: boolean }) => (
       <Hero />
       <Pledge />
       <Services />
-      <Difference />
-      <Nepal />
-      <Numbers />
-      <Moves />
-      <Team />
       <Work />
       <Quote />
+      <Industries />
+      <Moves />
+      <Why />
       <Insights />
       <Faq />
       <Contact />

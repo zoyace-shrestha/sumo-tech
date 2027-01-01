@@ -17,7 +17,7 @@ export const messageSentMetadata: Metadata = generateMetadata({ ...meta, url: PA
 /** Where the contact form lands once a message has really been delivered. */
 export const MessageSentView = ({ robot }: ViewProps) => (
   <PageShell path={PATH} robot={robot}>
-    <div id="top" className="relative isolate min-h-(--hero-height) overflow-clip bg-(image:--ground-sky)">
+    <div id="top" className="relative isolate has-[[data-menu-open]]:z-30 min-h-(--hero-height) overflow-clip bg-(image:--ground-sky)">
       <HeroPicture />
       <Header current={PATH} />
       <section aria-label="Message sent" className="relative px-gutter pt-12 text-center md:pt-[clamp(2.5rem,5vw,5rem)]">

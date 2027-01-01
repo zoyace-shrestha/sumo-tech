@@ -5,26 +5,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { nepal } from "@/data/home";
 
-const WorkingDay = () => {
-  const { summary, rows, marks } = nepal.clock;
-  return (
-    <div role="img" aria-label={summary} className="my-6 grid gap-5 text-foreground">
-      {rows.map(({ city, hours, left, width, ours }) => (
-        <div key={city} className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
-          <span className="w-23 shrink-0 text-small font-medium">{city}</span>
-          <span className="relative h-12 rounded-box-sm bg-surface-track md:h-14 md:flex-1">
-            <span style={{ left, width }} className={`absolute inset-y-0 grid place-items-center whitespace-nowrap rounded-box-sm text-small font-medium text-on-action ${ours ? "bg-action" : "bg-night"}`}>
-              {hours}
-            </span>
-          </span>
-        </div>
-      ))}
-      <div className="-mt-2.5 flex justify-between text-xs text-muted md:ml-27">
-        {marks.map((mark, i) => <span key={`${mark}-${i}`}>{mark}</span>)}
-      </div>
-    </div>
-  );
-};
+import { WorkingDay } from "./working-day";
 
 /** `beside` is the outsourcing page's form: the headline shares the left column. */
 export const Nepal = ({ beside = false }: { beside?: boolean }) => (

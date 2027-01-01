@@ -1,3 +1,11 @@
+"use client";
+
+import { animated } from "@react-spring/web";
+
+import { useLit } from "@/hooks/use-lit";
+import { useMagnet } from "@/hooks/use-magnet";
+
+import { ButtonHem } from "./button-hem";
 import { ArrowRight, ArrowUpRight } from "./icons";
 import { SiteLink } from "./site-link";
 
@@ -11,13 +19,15 @@ export interface ButtonLinkProps {
   onClick?: () => void;
 }
 
-const variants: Record<NonNullable<ButtonLinkProps["variant"]>, string> = {
-  primary: "border-transparent bg-action text-on-action hover:bg-action-hover",
-  secondary: "border-line bg-background text-foreground hover:border-foreground",
-  white: "border-transparent bg-on-action text-foreground hover:bg-action-white-hover",
+const variants: Record<NonNullable<ButtonLinkProps["variant"]>, { rest: string; hem: string }> = {
+  primary: { rest: "bg-action text-on-action", hem: "text-panel-line" },
+  secondary: { rest: "inset-ring inset-ring-line bg-background text-foreground", hem: "text-action" },
+  white: { rest: "bg-on-action text-foreground", hem: "text-action" },
 };
 
-/** A pill link to a page or a section. */
+const MagnetLink = animated(SiteLink);
+
+/** A pill link to a page or a section: it leans to the mouse and shows a thin circuit border. */
 export const ButtonLink = ({
   href,
   children,
@@ -26,19 +36,29 @@ export const ButtonLink = ({
   className = "",
   onClick,
 }: ButtonLinkProps) => {
+  const { outer, inner, bind: magnet } = useMagnet(small ? 16 : 24);
+  const { lit, bind: light } = useLit();
   const Arrow = variant === "primary" ? ArrowUpRight : ArrowRight;
   const size = small ? "min-h-11 px-5 text-small" : "min-h-13 px-6.5 text-base";
   const lift = variant === "primary" && !small ? "shadow-action" : "";
   return (
-    <SiteLink
+    <MagnetLink
       href={href}
       onClick={onClick}
-      className={`group/button inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border font-medium transition-colors duration-[var(--duration-fast)] ease-entrance ${size} ${lift} ${variants[variant]} ${className}`}
+      style={outer}
+      {...magnet}
+      {...light}
+      onPointerLeave={() => {
+        magnet.onPointerLeave();
+        light.onPointerLeave();
+      }}
+      className={`relative isolate inline-flex items-center justify-center overflow-hidden whitespace-nowrap rounded-full font-medium ${size} ${lift} ${variants[variant].rest} ${className}`}
     >
-      {children}
-      {!small && (
-        <Arrow className="size-4 transition-transform duration-[var(--duration-fast)] ease-entrance group-hover/button:translate-x-0.75" />
-      )}
-    </SiteLink>
+      <ButtonHem lit={lit} className={variants[variant].hem} />
+      <animated.span style={inner} className="inline-flex items-center gap-2.5">
+        {children}
+        {!small && <Arrow />}
+      </animated.span>
+    </MagnetLink>
   );
 };

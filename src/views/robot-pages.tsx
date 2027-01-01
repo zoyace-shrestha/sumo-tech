@@ -43,6 +43,7 @@ const ROBOT_PAGES: Readonly<Record<Exclude<RoutePath, "/">, RobotPage>> = {
   "/work": { metadata: workMetadata, view: <WorkView robot /> },
   "/work/mississippi-secretary-of-state": project("mississippi-secretary-of-state"),
   "/work/youanai": project("youanai"),
+  "/work/nebraska-water-energy-environment": project("nebraska-water-energy-environment"),
   "/work/nebraska-racing-and-gaming": project("nebraska-racing-and-gaming"),
   "/work/nebraska-today": project("nebraska-today"),
   "/work/sumo-world": project("sumo-world"),

@@ -142,15 +142,28 @@ The SumoTech theme (light only, ADR-0031), all in `src/app/globals.css`:
   the dark sections' `night-*`, `panel-*`, `menu-*`, `drawing*`, `consent-*`.
 - **Grounds** (gradients), used as `bg-(image:--ground-sky)`: `sky`, `haze`,
   `dusk`, `dawn`, `mist`, `art`, `panel`, `invite`, `post-1…3`. Petal colours: `--petal-1…8`.
+- **Nepal:** `brick` — only for the temple in the Why Nepal drawing.
 - **Text sizes:** `text-display`, `figure`, `title`, `subtitle`, `quote`, `card`,
   `item`, `lead`, `small` (the large ones are fluid).
 - **Shapes:** `rounded-box-sm/md/lg/xl`, `shadow-action/panel/paper/quote`,
   `px-gutter`.
-- **Fonts:** `font-sans` (Inter), `font-heading` (Lato).
+- **Font:** Outfit, the brand guideline's typeface (`font-sans`, `font-heading`).
+  It has no italic: headlines stress their end with `font-semibold`.
+- **Brand palette** (from the guideline): `brand-orange`, `-ink`, `-yellow`,
+  `-crimson`, `-pink`, `-violet`, `-sky`, `-blue`, `-lime`. For the logo, the
+  mark in the page transition; the interface stays blue.
+- **Blue #455ce9** (`--raw-color-blue-600`): buttons (`--action`), the mega menu's
+  pattern and quick links (`--mega-line`, `--mega-band`) and the lines of the page
+  transition (`--curtain-line`). Both lie on the footer's black, #1c1d20. Blue text
+  keeps the darker `--accent`.
+- **Variant `pinned:`** a window that can hold the services section still (64rem wide, 44rem tall).
+  `service-picker.tsx` repeats the query; change both.
 - **Variants:** `intro:` (the opening film owns the first screen) and `upright:`
   (screens narrower than 3:4). Utilities: `mask-disc`
-  softens the round film's edge, `mask-invite` melts a picture into its card.
-- **Heights:** `--hero-height` (home), `--page-top-height` (inner pages).
+  softens the round film's edge, `mask-invite` melts a picture into its card, `mask-circuit` fades the pattern,
+  `mask-sides` fades both ends of the client marquee.
+- **Heights:** `--hero-height` (home), `--page-top-height` (inner pages),
+  `--services-height` (how long the services section stands still).
 
 ## Motion: springs first, CSS for trivial state
 

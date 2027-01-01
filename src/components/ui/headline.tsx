@@ -7,7 +7,7 @@ export interface HeadlineText {
 }
 
 export const Accent = ({ children }: { children: string }) => (
-  <em className="font-bold italic">{children}</em>
+  <em className="font-semibold not-italic">{children}</em>
 );
 
 export interface HeadlineProps {

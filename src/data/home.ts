@@ -2,7 +2,7 @@
  * Every word and picture on the home page.
  *
  * PLACEHOLDER marks copy that still needs the real thing before launch: the
- * four numbers, the client quote and the team photos. The list
+ * four numbers. The list
  * is repeated in README.md → "Before you launch".
  */
 import type { HeadlineText } from "@/components/ui/headline";
@@ -12,46 +12,44 @@ import { POSTS } from "./insights";
 import { PROJECT_CARDS } from "./projects";
 import { SERVICES } from "./services";
 import { FAQ_GROUPS } from "./support";
+import { TESTIMONIALS } from "./testimonials";
 
 export const hero = {
   headline: { start: "We design and build software that moves", accent: "business forward." },
   lead: "Product design, engineering and embedded teams for companies that need to ship, not stall. One partner from the first sketch to the live system.",
   primary: { label: "Start something better", href: "#contact" },
-  secondary: { label: "See the difference", href: "#difference" },
+  secondary: { label: "See our work", href: "#work" },
 } as const;
+
+/** A client's logo, cut out for a light ground. `size` makes them look equally big. */
+export interface ClientLogoImage {
+  name: string;
+  src: string;
+  width: number;
+  height: number;
+  size: `h-${string}`;
+}
 
 export const promise = {
   headline: { start: "Good business runs on better systems.", accent: "We build them." },
-  lead: "We partner with public institutions, energy teams and product companies to replace friction with clarity.",
+  lead: "SumoTech is a software design and development agency in Kathmandu, Nepal. We work with public institutions, universities and product companies in the United States and Nepal.",
   clientsLabel: "Trusted by",
-  clients: ["Mississippi SOS", "youanai", "Nebraska DEE", "NRGC", "Nebraska Agriculture", "bhoome"],
-} as const;
+  clients: [
+    { name: "Michael Watson, Mississippi Secretary of State", src: "/assets/clients/mississippi-secretary-of-state.webp", width: 798, height: 156, size: "h-13" },
+    { name: "Youanai", src: "/assets/clients/youanai.webp", width: 825, height: 120, size: "h-7.5" },
+    { name: "Nebraska Department of Water, Energy, and Environment", src: "/assets/clients/nebraska-water-energy-environment.webp", width: 644, height: 144, size: "h-12" },
+    { name: "Nebraska Today", src: "/assets/clients/nebraska-today.webp", width: 737, height: 132, size: "h-10" },
+    { name: "Dogwood", src: "/assets/clients/dogwood.webp", width: 571, height: 115, size: "h-11" },
+    { name: "Nebraska Racing and Gaming Commission", src: "/assets/clients/nebraska-racing-and-gaming.webp", width: 638, height: 144, size: "h-12" },
+    { name: "Nebraska Department of Agriculture", src: "/assets/clients/nebraska-agriculture.webp", width: 629, height: 144, size: "h-12" },
+  ],
+} as const satisfies { clients: readonly ClientLogoImage[] } & Record<string, unknown>;
 
 export const services: { headline: HeadlineText; items: readonly PointText[]; all: string } = {
   headline: { start: "What we do", accent: "for your business." },
   items: SERVICES.map(({ title, text }) => ({ title, text })),
   all: "Explore all services",
 };
-
-export const difference = {
-  headline: { start: "Business as usual, or", accent: "business made better." },
-  before: { title: "Purchase order 2041", text: "Typed into three systems" },
-  after: {
-    title: "One connected system",
-    text: "The same order, entered once.",
-    figures: [
-      { label: "Orders", value: "1,284" },
-      { label: "On time", value: "96.4%" },
-      { label: "Stock", value: "Synced" },
-    ],
-    lines: [
-      { label: "Order entered once", value: "Synced" },
-      { label: "Carrier status updates itself", value: "Live" },
-      { label: "Delivery window", value: "On track, 14:20" },
-    ],
-  },
-  result: { start: "Your team gets its", accent: "time back." },
-} as const;
 
 export const nepal = {
   headline: { start: "Why Nepal?", accent: "Because the work gets done." },
@@ -76,16 +74,48 @@ export const nepal = {
   },
 } as const;
 
-/** PLACEHOLDER: all four numbers. */
+/** Counted from `projects.ts` and the client list; the owner confirms them before launch. */
 export const numbers = {
   headline: { start: "The numbers", accent: "behind the work." },
-  items: [
-    { value: "00+", label: "Years of experience" },
-    { value: "00+", label: "Clients served" },
-    { value: "00+", label: "Projects delivered" },
-    { value: "00%", label: "Clients who stay with us" },
-  ],
+  years: { value: 4, label: "Years of building", note: "Since 2022", marks: ["2022", "2023", "2024", "2025", "2026"] },
+  clients: { value: 8, label: "Clients served", note: "Government, education, hospitality and product" },
+  projects: { value: 9, label: "Projects delivered", note: "From Mississippi to Kathmandu" },
+  awards: { value: 2, label: "Gold awards", note: "Mississippi Secretary of State, and Nebraska Water, Energy and Environment" },
 } as const;
+
+export interface Industry extends PointText {
+  /** The project that shows it. */
+  slug: string;
+}
+
+export const industries: { headline: HeadlineText; lead: string; items: readonly Industry[] } = {
+  headline: { start: "Industries", accent: "we know well." },
+  lead: "Every field has its own rules, records and habits. Here is where we have already learned them.",
+  items: [
+    { title: "Government websites", text: "Public services that people can find, read and finish on their own.", slug: "mississippi-secretary-of-state" },
+    { title: "Water, energy and environment", text: "Permits, maps and live data, sorted into subjects anyone can follow.", slug: "nebraska-water-energy-environment" },
+    { title: "Universities and news", text: "Busy newsrooms with many stories, editors and readers.", slug: "nebraska-today" },
+    { title: "AI products", text: "New tools explained simply, from the first idea to launch.", slug: "youanai" },
+    { title: "Hospitality", text: "Catalogues that turn browsing into a request for a quote.", slug: "sumo-world" },
+  ],
+};
+
+export interface WhyItem extends PointText {
+  kind: "weekly" | "awards" | "people" | "handover";
+  link: { label: string; href: string };
+  wide?: boolean;
+}
+
+export const why: { headline: HeadlineText; lead: string; items: readonly WhyItem[] } = {
+  headline: { start: "Why teams choose", accent: "SumoTech." },
+  lead: "Four things you can count on, from the first call to the day you run it yourself.",
+  items: [
+    { kind: "weekly", wide: true, title: "Working software every week", text: "You see finished work each week, even when it is small. The board, the files and the decisions are open to you at any time.", link: { label: "See how we work", href: "/services" } },
+    { kind: "awards", title: "Two gold awards", text: "For the Mississippi Secretary of State and Nebraska Water, Energy and Environment websites.", link: { label: "See the work", href: "/work" } },
+    { kind: "people", title: "Senior people, no handoffs", text: "The person you meet is the person who does the work.", link: { label: "Meet the team", href: "/our-people" } },
+    { kind: "handover", wide: true, title: "Yours to run without us", text: "A project is finished when your team can run it alone. We hand over everything they need, and stay close while they settle in.", link: { label: "What happens after launch", href: "/faq" } },
+  ],
+};
 
 export interface Move extends PointText {
   tag: string;
@@ -101,35 +131,18 @@ export const moves: { headline: HeadlineText; items: readonly Move[] } = {
   ],
 };
 
-/** PLACEHOLDER: the five photos are stand-ins. */
-export const TEAM_PHOTOS = [1, 2, 3, 4, 5].map((n) => `/assets/team/person-${n}.webp`);
-
-export const team = {
-  headline: { start: "Add senior designers and engineers to your team,", accent: "without hiring." },
-  points: [
-    { title: "What we’re good at", text: "Turning complicated services, rules and records into products people can use without help." },
-    { title: "How we work with you", text: "Inside your tools and your standups, on one weekly rhythm, with nothing kept from you." },
-    { title: "What we care about", text: "Plain answers, careful work, and leaving your team able to run what we build." },
-  ],
-  primary: { label: "Meet the team", href: "/our-people" },
-  secondary: { label: "Work with our people", href: "/outsourcing" },
-} as const;
-
 export const work = {
   headline: { start: "Ideas turned into", accent: "impact." },
   all: "All work",
   projects: PROJECT_CARDS,
-  also: "Also: Nebraska Environment and Energy, Nebraska Agriculture, Drupal Contribution and Bhoo.me",
+  also: "Also: Nebraska Agriculture, Drupal Contribution and Bhoo.me",
   more: { label: "View all work", href: "/work" },
 } as const;
 
-/** PLACEHOLDER: a real quote, name, role and photo. */
 export const quote = {
   headline: { start: "Trusted by leaders", accent: "from various industries." },
-  text: "“Add a real client quote here. One or two sentences about what changed for their team.”",
-  name: "Client name",
-  role: "Role, company",
-  photoLabel: "Photo",
+  lead: "From leaders who have worked with our CTO, Zoyace Shrestha.",
+  items: TESTIMONIALS,
 } as const;
 
 export const insights = {
@@ -143,7 +156,8 @@ const pick = (...questions: readonly string[]) =>
 export const faq = {
   headline: { start: "Questions,", accent: "answered." },
   items: pick(
-    "What does Sumo Technology do?",
+    "What does SumoTech do?",
+    "Where is SumoTech based?",
     "How do engagements usually start?",
     "How long does a project take?",
     "How do you price work?",
